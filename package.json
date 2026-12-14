@@ -1,0 +1,9 @@
+{
+  "name": "discover-bintan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discover Bintan: a static tourism website for nature, culture and community sites in Bintan, Indonesia.",
+  "scripts": {
+    "build": "node tools/build.js"
+  }
+}
