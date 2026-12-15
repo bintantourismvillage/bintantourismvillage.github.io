@@ -10,5 +10,5 @@ Beyond serving as an educational tourism park where visitors learn about stingle
 
 The farm houses seven species of stingless bees, representing 10% of Indonesia's 70 native species, including Heterotrigona itama, Lepidotrigona terminata, Tetragonula biroi, Tetragonula fuscobalteata, Lophotrigona canifrons, Tetrigona apicalis, and Tetragonula laeviceps.
 
-You’ll find the farm in Kampung Pasiran, Km 50, Sri Bintan village (Teluk Sebong district). Its work in community-based education tourism and bee conservation has won several local and national awards, including the Soedirman Award in 2023. (test)
+You’ll find the farm in Kampung Pasiran, Km 50, Sri Bintan village (Teluk Sebong district). Its work in community-based education tourism and bee conservation has won several local and national awards, including the Soedirman Award in 2023. (testing)
 
