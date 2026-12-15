@@ -151,6 +151,7 @@ const isExternal = h => /^https?:/.test(h);
 // The header and footer are copied from each language's home page so the site pages always match it.
 const grab = (html, re, what) => { const m = html.match(re); if (!m) { console.error(`ERROR: could not find the ${what} in index.html.`); process.exit(1); } return m[0]; };
 const toSitePage = html => html
+  .replace(/src="(?=(?:assets|css|js)\/)/g, 'src="../')   // pictures in the header (e.g. the logo) sit one folder up from sites/
   .replace(/href="(\.\.\/)?index\.html"/g, (m, up) => `href="${up || ''}../index.html"`)
   .replace(/href="sites\//g, 'href="')
   .replace(' aria-current="page"', '')
@@ -205,7 +206,7 @@ ${HEADER}
 <div class="dtop">
   <div class="wrap">
     <p class="crumbs"><a href="../index.html">${esc(UI.home)}</a> › <a href="../index.html#sites">${esc(UI.sites)}</a> › ${esc(s.name)}</p>
-    <h1>${esc(s.name)}</h1>
+    ${s.logo ? `<div class="title-row"><h1>${esc(s.name)}</h1><img class="site-logo" src="${esc(s.logo.src)}" alt="${esc(s.logo.alt)}" width="400" height="400"></div>` : `<h1>${esc(s.name)}</h1>`}
     <p class="lead">${esc(s.summary)}</p>
   </div>
 </div>

@@ -56,7 +56,8 @@ img{max-width:100%}
 header{position:relative;z-index:20;background:#fff}
 header .bar{display:flex;align-items:stretch;justify-content:flex-end;min-height:64px}
 .badge{position:absolute;left:24px;top:10px;width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:0 6px 24px rgba(29,52,99,.12);display:grid;place-items:center;align-content:center;text-align:center;text-decoration:none;color:var(--navy);z-index:30}
-.badge svg{display:block;margin:0 auto 4px}
+.badge img{display:block;width:118px;height:auto;margin:0 auto 5px;transform:translateY(-12px)}  /* raised so the logo's curved text follows the circle */
+.badge span{transform:translateY(-6px)}
 .badge b{display:block;font-size:15px;line-height:1.2;letter-spacing:.02em}
 .badge small{display:block;font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--mute);margin-top:4px;text-transform:uppercase}
 header .bar{padding-left:190px}
@@ -130,6 +131,11 @@ header nav a.home{background:var(--lime);border-left:0;padding:8px 22px}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
 .dtop h1{font-size:clamp(30px,4.4vw,46px);margin:2px 0 8px}
+/* A site's own logo beside its title (set with `logo` in js/sites-data.js) */
+.dtop .title-row{display:flex;align-items:center;gap:24px;margin:2px 0 8px}
+.dtop .title-row h1{margin:0;min-width:0}
+.dtop .site-logo{flex:none;width:calc(clamp(30px,4.4vw,46px)*1.35);height:auto;aspect-ratio:1}  /* the same height as the title */
+@media(max-width:600px){.dtop .title-row{gap:14px}.dtop .site-logo{width:80px}}  /* the title is two lines here */
 .lead{font-size:17px;max-width:40em;margin:0}
 .dwave{color:var(--sky2);margin-top:-1px}
 #detail{padding:10px 0 40px}
@@ -200,7 +206,8 @@ footer b{font-size:18px;letter-spacing:.06em}
 @media(max-width:860px){
   .badge{width:104px;height:104px;left:14px;top:8px}
   .badge b{font-size:11px}
-  .badge svg{width:34px;height:24px}
+  .badge img{width:80px;margin-bottom:3px;transform:translateY(-8px)}
+  .badge span{transform:translateY(-4px)}
   .badge small{font-size:6.5px;letter-spacing:.06em;margin-top:2px}
     .hero-img{min-height:260px;height:40vh;border-radius:0 0 0 36px}
   .hero-card{position:relative;left:auto;bottom:auto;margin:-60px 16px 0;width:auto;padding:22px}

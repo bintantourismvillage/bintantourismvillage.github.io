@@ -142,6 +142,7 @@
     if (s.flyer && tr.flyerTitle) o.flyer = Object.assign({}, s.flyer, { title: tr.flyerTitle });
     // A translated flyer of its own (flyerSrc = PDF, flyerPages = preview images), if the language has one.
     if (s.flyer && tr.flyerSrc) o.flyer = Object.assign({}, o.flyer, { src: tr.flyerSrc, pages: tr.flyerPages || o.flyer.pages });
+    if (s.logo && tr.logoAlt) o.logo = Object.assign({}, s.logo, { alt: tr.logoAlt });
     if (s.photos && tr.photos) o.photos = s.photos.map((p, i) => tr.photos[i] ? Object.assign({}, p, { alt: tr.photos[i] }) : p);
     return o;
   });

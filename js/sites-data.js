@@ -33,6 +33,7 @@
  *   hours       Optional { text, source }: opening hours, shown with a note that they can change.
  *               (Only add hours the team has chosen to publish; the PRD's default is to leave them out.)
  *   flyer       Optional { src: PDF path, pages: [preview images], title }: shown with a download button.
+ *   logo        Optional { src, alt }: the site's own logo, shown beside the page title.
  *   website     The site's own website (https://...). Leave '' if it has none; the button is then hidden.
  *   contacts    [{ type: 'phone'|'whatsapp'|'email'|'instagram'|'facebook'|'other', value: 'shown text', href: 'link' }]
  *               href examples: 'tel:+6281234567890', 'https://wa.me/6281234567890',
@@ -133,6 +134,14 @@
         ]
       },
       photos: [
+        { src: '../assets/images/rumah-batik-bintan/cover.jpg', alt: 'Rumah Batik Bintan\'s open-sided workshop building, above photos of children and adults drawing batik with wax' },
+        { src: '../assets/images/rumah-batik-bintan/workshop-trio.jpg', focus: 'center 35%', alt: 'Three visitors in aprons tracing wax patterns onto cloth stretched on a wooden frame' },
+        { src: '../assets/images/rumah-batik-bintan/group-shirts.jpg', alt: 'A group of visitors holding up their colourful finished batik in front of the Rumah Batik Bintan building' },
+        { src: '../assets/images/rumah-batik-bintan/family-canting.jpg', focus: 'center 90%', alt: 'A family with a young child drawing a batik pattern together with a canting' },
+        { src: '../assets/images/rumah-batik-bintan/yellow-cloth.jpg', focus: 'center 65%', alt: 'Large yellow cloths printed with batik cap motifs, stretched on frames inside the workshop' },
+        { src: '../assets/images/rumah-batik-bintan/finished-paintings.jpg', focus: 'center 20%', alt: 'Three smiling visitors in aprons showing the colourful batik paintings they made' },
+        { src: '../assets/images/rumah-batik-bintan/women-canting.jpg', focus: 'center 50%', alt: 'Local women working together with canting on a large cloth printed with leaf motifs' },
+        { src: '../assets/images/rumah-batik-bintan/batik-display.jpg', focus: 'center 40%', alt: 'A finished red, orange and blue batik cloth hanging on a wooden stand' },
         { src: '../assets/images/rumah-batik-bintan/shop.jpg', alt: 'The Rumah Batik Bintan shop, with colourful batik shirts, dresses and cloths on display' },
         { src: '../assets/images/rumah-batik-bintan/drying.jpg', alt: 'Brightly coloured hand-painted batik cloths hanging on a line to dry inside the workshop' },
         { src: '../assets/images/rumah-batik-bintan/canting.jpg', alt: 'Visitors tracing wax patterns with a canting onto cloth stretched in embroidery hoops' },
@@ -156,6 +165,7 @@
     },
     {
       slug: 'pengudang-mangrove-tours',
+      logo: { src: '../assets/images/pengudang-mangrove-tours/logo.png', alt: 'Pengudang Mangrove Bintan logo' },
       name: 'Pengudang Mangrove Tours',
       navName: 'Pengudang Mangrove',
       lat: 1.1681534, lng: 104.4974207,
@@ -170,6 +180,7 @@
         'Visitors can join a mangrove tour, go kayaking and plant mangroves themselves.'
       ],
       photos: [
+        { src: '../assets/images/pengudang-mangrove-tours/sign-sunset.jpg', focus: 'center 60%', alt: 'The driftwood Pengudang Mangrove Bintan sign at sunset, with the sun setting over the water behind it' },
         { src: '../assets/images/pengudang-mangrove-tours/cover.jpg', focus: 'center 50%', alt: 'A calm river winding through a tunnel of mangrove trees, reflected in the water' },
         { src: '../assets/images/pengudang-mangrove-tours/stilt-house.jpg', focus: 'center 50%', alt: 'A wooden house on stilts over the water with boats moored in front, among coconut palms' },
         { src: '../assets/images/pengudang-mangrove-tours/guide.jpg', focus: 'center 8%', alt: 'A guide in a sun hat holding up mangrove leaves to explain them' },

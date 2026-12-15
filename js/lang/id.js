@@ -80,8 +80,8 @@
       "Langsung ke daftar tempat wisata"
     ],
     [
-      "Bintan Tourism Village, Desa Wisata Bintan: home",
-      "Desa Wisata Bintan, Bintan Tourism Village: beranda"
+      "Bintan Tourism Village: Forkom Deswita Bintan on Instagram (opens in a new tab)",
+      "Desa Wisata Bintan: Forkom Deswita Bintan di Instagram (membuka tab baru)"
     ],
     [
       "Bintan",
@@ -90,10 +90,6 @@
     [
       "Tourism Village",
       "Bintan"
-    ],
-    [
-      "Desa Wisata Bintan",
-      "Bintan Tourism Village"
     ],
     [
       "Main",
@@ -232,6 +228,14 @@
         "source": "Google Maps, dicek 14 Desember 2026"
       },
       "photos": [
+        "Bangunan workshop Rumah Batik Bintan yang terbuka, di atas foto anak-anak dan orang dewasa yang sedang membatik dengan lilin",
+        "Tiga pengunjung bercelemek menorehkan lilin pada kain yang dibentangkan di rangka kayu",
+        "Rombongan pengunjung memamerkan batik warna-warni hasil karya mereka di depan bangunan Rumah Batik Bintan",
+        "Sebuah keluarga dengan anak kecil menggambar motif batik bersama memakai canting",
+        "Kain kuning besar bermotif batik cap yang dibentangkan di rangka di dalam workshop",
+        "Tiga pengunjung bercelemek tersenyum memamerkan lukisan batik warna-warni buatan mereka",
+        "Para perempuan setempat bersama-sama mencanting kain besar bermotif daun",
+        "Kain batik jadi berwarna merah, oranye dan biru yang digantung di rak kayu",
         "Toko Rumah Batik Bintan, dengan kemeja, gaun dan kain batik berwarna-warni yang dipajang",
         "Kain batik lukis berwarna cerah dijemur di tali di dalam bengkel",
         "Pengunjung menorehkan pola malam dengan canting di atas kain yang dibentangkan pada ram sulam",
@@ -244,6 +248,7 @@
       "flyerPages": ["../assets/docs/rumah-batik-bintan-flyer-id-p1.jpg", "../assets/docs/rumah-batik-bintan-flyer-id-p2.jpg"]
     },
     "pengudang-mangrove-tours": {
+      "logoAlt": "Logo Pengudang Mangrove Bintan",
       "summary": "Desa ekowisata dimana anda dapat menjelajahi hutan mangrove, berkayak dan menanam mangrove.",
       "description": [
         "Desa Pengudang mengembangkan pariwisatanya untuk memajukan ekowisata. Bagi masyarakat, pariwisata bukan hanya sumber penghasilan, tetapi juga cara untuk mengajak pengunjung dan warga setempat memahami nilai ekologis ekosistem pesisir seperti mangrove, padang lamun dan terumbu karang.",
@@ -251,6 +256,7 @@
         "Pengunjung dapat ikut tur mangrove, berkayak dan menanam mangrove sendiri."
       ],
       "photos": [
+        "Papan nama Pengudang Mangrove Bintan dari kayu apung saat matahari terbenam, dengan matahari tenggelam di atas air di belakangnya",
         "Sungai tenang berkelok di bawah lorong pepohonan mangrove, terpantul di permukaan air",
         "Rumah panggung kayu di atas air dengan perahu tertambat di depannya, di antara pohon kelapa",
         "Pemandu bertopi lebar mengangkat daun mangrove sambil menjelaskannya",
