@@ -72,12 +72,14 @@ if (errors.length) {
 const LANGS = [
   { code: 'en', htmlLang: 'en', name: 'English', short: 'EN', dir: '' },
   { code: 'id', htmlLang: 'id', name: 'Bahasa Indonesia', short: 'ID', dir: 'id/', locale: 'id_ID' },
-  { code: 'zh', htmlLang: 'zh-Hans', name: '中文', short: '中文', dir: 'zh/', locale: 'zh_CN' }
+  // skip: true = the build leaves zh/ alone (it is being edited by hand). Set to false to rebuild zh/ from js/lang/zh.js.
+  { code: 'zh', htmlLang: 'zh-Hans', name: '中文', short: '中文', dir: 'zh/', locale: 'zh_CN', skip: true }
 ];
 LANGS.forEach(L => { L.data = L.code === 'en' ? null : require(path.join(ROOT, 'js/lang', `${L.code}.js`)); });
+const BUILT = LANGS.filter(L => !L.skip);   // languages this run writes (all of them still appear in the language switch)
 
 // Missing translations are not errors: English shows instead. List them so they can be filled in.
-LANGS.filter(L => L.data).forEach(L => SITES.forEach(s => {
+BUILT.filter(L => L.data).forEach(L => SITES.forEach(s => {
   const tr = (L.data.sites || {})[s.slug];
   if (!tr) return warnings.push(`${L.name}: ${s.name} has no translation yet, showing English`);
   if ((tr.description || []).length && tr.description.length !== s.description.length) console.warn(`  note: ${L.name}: ${s.name} has ${tr.description.length} translated paragraphs but ${s.description.length} in English. Check js/lang/${L.code}.js.`);
@@ -141,7 +143,7 @@ const homeFor = L => {
   return html;
 };
 const HOMES = {};
-LANGS.forEach(L => { HOMES[L.code] = homeFor(L); });
+BUILT.forEach(L => { HOMES[L.code] = homeFor(L); });
 
 // ---------- 3. Site pages ----------
 const isExternal = h => /^https?:/.test(h);
@@ -267,7 +269,7 @@ if (errors.length) {
 }
 warnings.slice(warnCount).forEach(w => console.warn('  note: ' + w));
 
-LANGS.forEach(L => {
+BUILT.forEach(L => {
   const S = localize(SITES, L.data);
   const base = path.join(ROOT, L.dir);
   const sitesDir = path.join(base, 'sites');
@@ -279,4 +281,5 @@ LANGS.forEach(L => {
     .forEach(f => console.warn(`  note: ${L.dir}sites/${f} is no longer in the data. Delete it if the site was removed.`));
 });
 
-console.log(`\nBuilt ${SITES.length} site pages and the home page in ${LANGS.length} languages (${LANGS.map(L => L.name).join(', ')}).`);
+console.log(`\nBuilt ${SITES.length} site pages and the home page in ${BUILT.map(L => L.name).join(', ')}.`);
+LANGS.filter(L => L.skip).forEach(L => console.log(`(${L.name}: ${L.dir} was left unchanged. It is set to skip in tools/build.js.)`));

@@ -24,7 +24,7 @@
     "illustrations": "Ilustrasi ini menggantikan foto yang belum disetujui.",
     "about": "Tentang",
     "aboutName": "Tentang {name}",
-    "stepsDefault": "Apa yang akan Anda alami",
+    "stepsDefault": "Apa yang akan anda alami",
     "flyer": "Brosur",
     "flyerPage": "{title}, halaman {n}",
     "flyerDownload": "Unduh brosur (PDF)",
@@ -37,14 +37,14 @@
     "directions": "Buka petunjuk arah ke {name}",
     "opensMaps": " (membuka Google Maps)",
     "startAt": "Mulai dari {name}",
-    "visitWebsite": "Kunjungi situs web {name}",
+    "visitWebsite": "Kunjungi website {name}",
     "hours": "Jam buka",
     "source": "Sumber: {source}",
     "getInTouch": "Hubungi kami",
     "contactsTbd": "Kontak {name} akan ditambahkan setelah dikonfirmasi oleh tim proyek.",
     "opsHoursChange": "Jam buka dapat berubah, misalnya pada hari libur nasional, begitu pula harga, ketersediaan dan pemesanan.",
     "opsAllChange": "Jam buka, harga, ketersediaan dan pemesanan dapat berubah.",
-    "opsCheckWebsite": "Silakan tanyakan langsung kepada {name} melalui situs webnya atau kontak di atas sebelum berkunjung.",
+    "opsCheckWebsite": "Silakan tanyakan langsung kepada {name} melalui websitenya atau kontak di atas sebelum berkunjung.",
     "opsCheckContacts": "Silakan tanyakan langsung kepada {name} melalui kontak di atas sebelum berkunjung.",
     "moreSites": "Tempat wisata lainnya",
     "backToMap": "← Kembali ke peta",
@@ -108,12 +108,12 @@
       "Alam · Budaya · Masyarakat"
     ],
     [
-      "Find the quieter side of Bintan",
-      "Temukan sisi Bintan yang lebih tenang"
+      "Find the hidden side of Bintan",
+      "Temukan sisi tersembunyi Bintan"
     ],
     [
       "Six local places across the island, run by the people who live there. Pick a site to read about it, see where it is and get in touch with its hosts.",
-      "Enam tempat lokal di seluruh pulau, dikelola oleh warga yang tinggal di sana. Pilih satu tempat untuk membaca kisahnya, melihat lokasinya dan menghubungi tuan rumahnya."
+      "Enam tempat lokal di penjuru Bintan, dikelola oleh warga yang tinggal di sana. Pilih salah satu tempat untuk membaca kisahnya, melihat lokasinya, dan menghubungi pengelolanya."
     ],
     [
       "Browse all sites",
@@ -129,11 +129,11 @@
     ],
     [
       "Bintan is a short ferry ride from Singapore, in Indonesia’s Riau Islands. Away from the resorts, villages look after mangrove forests, keep bees, roast coffee over fire and draw batik by hand.",
-      "Bintan hanya sebentar naik feri dari Singapura, di Kepulauan Riau, Indonesia. Jauh dari kawasan resor, desa-desa di sini merawat hutan mangrove, beternak lebah, menyangrai kopi di atas api dan membatik dengan tangan."
+      "Bintan terletak di Kepulauan Riau, Indonesia, dan mudah dicapai dengan feri dari Singapura. Jauh dari kawasan resor, desa-desa di sini merawat hutan mangrove, beternak lebah, menyangrai kopi di atas api dan membatik dengan tangan."
     ],
     [
       "Hover over a pin to see the name, or tap it to learn more.",
-      "Arahkan kursor ke pin untuk melihat namanya, atau ketuk pin untuk mengetahui lebih lanjut."
+      "Arahkan kursor ke pin untuk melihat namanya, atau klik pin untuk mengetahui lebih lanjut."
     ],
     [
       "See all sites",
@@ -171,7 +171,7 @@
         "Didirikan pada tahun 2020 saat pandemi COVID-19 untuk membantu perekonomian warga, Gudem Bee Farm di Kabupaten Bintan adalah gerakan masyarakat yang dipimpin oleh Meldi Wahyuda, anggota TNI Angkatan Udara, bersama 14 warga Kampung Pasiran dengan latar belakang beragam, mulai dari pertanian, perhotelan, hingga sektor swasta.",
         "Selain menjadi taman wisata edukasi tempat pengunjung belajar tentang budidaya lebah kelulut (lebah tanpa sengat), peternakan ini terkenal dengan madu multiflora berkualitas tinggi yang melimpah. Madu ini khas karena rasanya yang segar dan asam, yang berubah mengikuti musim, berkat nektar dari hutan alami di sekitarnya dan tanaman pakan lebah yang terus dibudidayakan sejak 2020.",
         "Peternakan ini memelihara tujuh spesies lebah kelulut, atau 10% dari 70 spesies asli Indonesia, yaitu Heterotrigona itama, Lepidotrigona terminata, Tetragonula biroi, Tetragonula fuscobalteata, Lophotrigona canifrons, Tetrigona apicalis dan Tetragonula laeviceps.",
-        "Peternakan ini terletak di Kampung Pasiran, Km 50, Desa Sri Bintan (Kecamatan Teluk Sebong). Kiprahnya dalam wisata edukasi berbasis masyarakat dan pelestarian lebah telah meraih sejumlah penghargaan daerah dan nasional, termasuk Soedirman Award pada tahun 2023."
+        "Peternakan ini terletak di Kampung Pasiran, Km 50, Desa Sri Bintan (Kecamatan Teluk Sebong). Kontribusinya dalam wisata edukasi berbasis masyarakat dan pelestarian lebah telah meraih sejumlah penghargaan daerah dan nasional, termasuk Soedirman Award pada tahun 2023."
       ],
       "photos": [
         "Pintu masuk Gudem Bee Farm, dengan logo lebah bundar dan papan kayu bertuliskan “Welcome to Gudem Bee Farm” di antara pepohonan",
@@ -183,10 +183,10 @@
       ]
     },
     "kopi-sangit-bawah-langit": {
-      "summary": "Kebun kopi lokal tempat Anda bisa melihat cara kopi ditanam dan disangrai, mencicipi kopi murni Bintan, serta mencoba memanah atau naik ATV.",
+      "summary": "Kebun kopi lokal tempat anda bisa melihat cara kopi ditanam dan disangrai, mencicipi kopi murni Bintan, dan mencoba memanah atau naik ATV.",
       "description": [
         "Kopi Sangit Bawah Langit adalah usaha kopi lokal dengan kebun sendiri seluas lebih dari lima hektare, tempat kopi tumbuh “di bawah langit terbuka”. Selama lebih dari tujuh tahun, timnya menanam, memetik, mengolah dan menyangrai biji kopinya sendiri, lalu mengolahnya menjadi bubuk kopi murni tanpa bahan tambahan.",
-        "Di kebun, pengunjung dapat mengenal berbagai varietas kopi, melihat cara buah kopi yang matang dipetik dengan tangan, dan mencoba menyangrai kopi secara tradisional. Bawa pulang oleh-olehnya: racikan andalan mereka adalah Kopi Sangit Regular (sangrai sedang), Kopi Sangit Dark (sangrai gelap) dan Kopi Sangit Excelsa, varietas lokal dengan aroma buah dan bunga.",
+        "Di kebun, pengunjung dapat mengenal berbagai jenis kopi, melihat cara buah kopi yang matang dipetik dengan tangan, dan mencoba menyangrai kopi secara tradisional. Jangan lupa bawa pulang oleh-olehnya! Racikan andalan mereka adalah Kopi Sangit Regular (sangrai sedang), Kopi Sangit Dark (sangrai gelap) dan Kopi Sangit Excelsa, jenis lokal dengan aroma buah dan bunga.",
         "Untuk suasana yang berbeda, tempat ini juga menawarkan kegiatan seperti memanah dan naik ATV."
       ],
       "photos": [
@@ -199,15 +199,15 @@
       ]
     },
     "rumah-batik-bintan": {
-      "summary": "Buat batik Anda sendiri dalam lokakarya dua jam bersama perajin lokal di Ekang Anculai.",
+      "summary": "Buat batik anda sendiri dalam workshop dua jam bersama perajin lokal di Ekang Anculai.",
       "description": [
-        "Di Rumah Batik Bintan, pusat eduwisata di Desa Ekang Anculai, perajin lokal akan memandu Anda mengenal seni membatik tradisional. Mulailah dengan mempelajari motif-motif batik Bintan beserta maknanya, seperti Batik Manes Bintan, motif daun singkong khas rumah batik ini yang melambangkan kesederhanaan, kekuatan dan kehidupan desa. Polanya antara lain Manes Lestari, Manes Anculai, Surya Kencana, Kembang Sari dan Sulur Kembar.",
-        "Lalu buat desain Anda sendiri: gambar dengan tangan memakai canting (batik tulis), gunakan cap buatan tangan milik rumah batik (batik cap), atau padukan keduanya (batik kombinasi). Dalam lokakarya sekitar dua jam, Anda akan menorehkan malam, mewarnai kain, lalu membawa pulang hasil karya Anda setelah kering.",
+        "Di Rumah Batik Bintan, pusat eduwisata di Desa Ekang Anculai, perajin lokal akan memandu anda mengenal seni membatik tradisional. Mulailah dengan mempelajari motif-motif batik Bintan beserta maknanya, seperti Batik Manes Bintan, motif daun singkong khas rumah batik ini yang melambangkan kesederhanaan, kekuatan dan kehidupan desa. Polanya antara lain Manes Lestari, Manes Anculai, Surya Kencana, Kembang Sari dan Sulur Kembar.",
+        "Setelah itu, buat desain anda sendiri: gambar dengan tangan memakai canting (batik tulis), gunakan cap buatan tangan milik rumah batik (batik cap), atau padukan keduanya (batik kombinasi). Dalam workshop sekitar dua jam, anda akan menggambar motif dengan lilin, mewarnai kain, lalu membawa pulang hasil karya anda setelah kering.",
         "Rumah batik ini juga menjual kain batik, pakaian dan suvenir buatan tangan bermotif khas Bintan, serta menerima pesanan khusus.",
         "Pemula, anak-anak, keluarga maupun rombongan semuanya dipersilakan."
       ],
       "steps": {
-        "title": "Lokakarya batik Anda, langkah demi langkah",
+        "title": "Workshop batik anda, langkah demi langkah",
         "items": [
           [
             "Belajar",
@@ -219,11 +219,11 @@
           ],
           [
             "Mencanting",
-            "Telusuri garis-garis Anda dengan malam panas memakai canting, pena batik tradisional."
+            "Telusuri garis-garis anda dengan malam panas memakai canting, pena batik tradisional."
           ],
           [
             "Mewarnai & bawa pulang",
-            "Warnai kain Anda, lalu bawa pulang hasil karya Anda setelah kering."
+            "Warnai kain anda, lalu bawa pulang hasil karya anda setelah kering."
           ]
         ]
       },
@@ -239,10 +239,12 @@
         "Rak berisi cap batik dari logam yang dipakai untuk batik cap",
         "Kain putih yang dicap dengan malam cokelat berisi deretan motif daun singkong"
       ],
-      "flyerTitle": "Brosur Rumah Batik Bintan"
+      "flyerTitle": "Brosur Rumah Batik Bintan",
+      "flyerSrc": "../assets/docs/rumah-batik-bintan-flyer-id.pdf",
+      "flyerPages": ["../assets/docs/rumah-batik-bintan-flyer-id-p1.jpg", "../assets/docs/rumah-batik-bintan-flyer-id-p2.jpg"]
     },
     "pengudang-mangrove-tours": {
-      "summary": "Desa ekowisata tempat Anda bisa menyusuri hutan mangrove, berkayak dan menanam mangrove.",
+      "summary": "Desa ekowisata dimana anda dapat menjelajahi hutan mangrove, berkayak dan menanam mangrove.",
       "description": [
         "Desa Pengudang mengembangkan pariwisatanya untuk memajukan ekowisata. Bagi masyarakat, pariwisata bukan hanya sumber penghasilan, tetapi juga cara untuk mengajak pengunjung dan warga setempat memahami nilai ekologis ekosistem pesisir seperti mangrove, padang lamun dan terumbu karang.",
         "Warga boleh menebang dan memanfaatkan mangrove, asalkan terus menanam kembali agar hutannya tetap lestari. Pendapatan dari ekowisata membantu membiayai rehabilitasi mangrove, dan desa ini mewariskan pengetahuan tersebut kepada generasi berikutnya.",
@@ -258,9 +260,9 @@
       ]
     },
     "dcamils-bamboo": {
-      "summary": "Buat sedotan bambu Anda sendiri dalam lokakarya praktik langsung.",
+      "summary": "Buat sedotan bambu anda sendiri dalam workshop praktik langsung.",
       "description": [
-        "Di D’Camils Bamboo, Anda bisa membuat sedotan bambu yang dapat dipakai ulang dalam lokakarya praktik langsung.",
+        "Di D’Camils Bamboo, anda bisa membuat sedotan bambu yang dapat dipakai ulang dalam workshop praktik langsung.",
         "Tempat ini biasanya dikunjungi bersama pemandu dari Pengudang Mangrove, dalam perjalanan yang berlanjut ke Madun Castle."
       ],
       "steps": {
@@ -300,7 +302,7 @@
     "madun-castle": {
       "summary": "Istana yang dibangun selama 20 tahun dari sampah yang dikumpulkan Pak Madun di pantai.",
       "description": [
-        "Selama 20 tahun, Pak Madun mengumpulkan sampah dari pantai untuk membangun istananya. Setiap karyanya lahir dari cita rasa seni dan imajinasinya sendiri yang unik, meskipun ia belum pernah melihat dunia luar atau mengenyam pendidikan seni formal.",
+        "Selama 20 tahun, Pak Madun mengumpulkan sampah dari pantai untuk membangun istananya. Setiap karyanya lahir dari cita rasa seni dan imajinasinya sendiri yang unik, meskipun ia belum pernah melihat dunia luar atau belajar seni di sekolah.",
         "Istana ini adalah caranya sendiri untuk ikut menjaga alam, sekaligus pengingat yang mencolok tentang banyaknya sampah yang terdampar di pantai-pantai Bintan."
       ],
       "video": {
