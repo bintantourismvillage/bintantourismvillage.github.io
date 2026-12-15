@@ -106,7 +106,7 @@
     "alt": "Bags of Kopi Sangit coffee and boxes of drip coffee bags on a wooden shelf"
    }
   ],
-  "website": "https://kopisangitbintan.com/",
+  "website": "https://kopisangit.pages.dev/",
   "contacts": [
    {
     "type": "whatsapp",
