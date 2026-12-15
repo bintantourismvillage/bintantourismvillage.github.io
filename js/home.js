@@ -47,10 +47,17 @@
       big.querySelectorAll('.pin').forEach(p => p.classList.toggle('on', p.dataset.slug === slug));
       hideTip();
       const br = box.getBoundingClientRect(), [px, py] = toBox(...XY(s));
-      pop.style.left = Math.min(Math.max(px, 130), br.width - 130) + 'px';
-      pop.style.top = Math.max(py, 190) + 'px';
       pop.innerHTML = `<button type="button" aria-label="${esc(UI.close)}">×</button><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><a href="${pageFor(s)}">${esc(UI.viewSite)}</a>`;
       pop.hidden = false;
+      // The pop-up may reach past the map, but never past the window: keep it on screen sideways,
+      // and open it below the pin when there is no room above (near the top of the page).
+      const w = pop.offsetWidth, h = pop.offsetHeight, edge = 10, vw = document.documentElement.clientWidth;
+      const minX = w / 2 + edge - br.left, maxX = vw - br.left - w / 2 - edge;
+      pop.style.left = Math.min(Math.max(px, minX), maxX) + 'px';
+      pop.style.top = py + 'px';
+      const header = document.querySelector('header');
+      const topLimit = header && getComputedStyle(header).position.match(/fixed|sticky/) ? header.getBoundingClientRect().bottom : 0;
+      pop.classList.toggle('below', br.top + py - 46 - h < topLimit + edge);
       pop.querySelector('a').focus();
     };
     const closePop = () => { pop.hidden = true; big.querySelectorAll('.pin.on').forEach(p => p.classList.remove('on')); };
