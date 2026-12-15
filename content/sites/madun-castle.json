@@ -1,4 +1,10 @@
 {
+  "order": 6,
+  "art": {
+    "colour": "#fbe1d3",
+    "icon": "castle",
+    "tag": "Culture"
+  },
   "name": {
     "en": "Madun Castle",
     "id": "",
@@ -132,16 +138,10 @@
     "file": "/assets/videos/madun-castle-route.mp4",
     "poster": "/assets/videos/madun-castle-route.jpg",
     "caption": {
-      "en": "How to get to Pak Madun’s castle",
+      "en": "How to get to Pak Madun’s castle from Trikora area",
       "id": "Cara menuju istana Pak Madun",
       "zh": "如何前往 Pak Madun 的城堡"
     }
   },
-  "approved": true,
-  "order": 6,
-  "art": {
-    "colour": "#fbe1d3",
-    "icon": "castle",
-    "tag": "Culture"
-  }
+  "approved": true
 }
