@@ -1,4 +1,10 @@
 {
+  "order": 2,
+  "art": {
+    "colour": "#efe1d4",
+    "icon": "coffee",
+    "tag": "Food & drink"
+  },
   "name": "Kopi Sangit Bawah Langit",
   "menuName": "Kopi Sangit",
   "summary": {
@@ -85,7 +91,7 @@
       "value": "@kopisangitbintan"
     }
   ],
-  "website": "https://kopisangitbintan.com/",
+  "website": "https://kopisangit.pages.dev/",
   "map": {
     "link": "https://maps.app.goo.gl/y4rVDJGFJF95ZBATA",
     "coordinates": "1.0982363, 104.3666793",
@@ -115,11 +121,5 @@
     "zh": ""
   },
   "accessVia": "",
-  "approved": true,
-  "order": 2,
-  "art": {
-    "colour": "#efe1d4",
-    "icon": "coffee",
-    "tag": "Food & drink"
-  }
+  "approved": true
 }
