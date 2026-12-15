@@ -546,6 +546,7 @@
     "Rumah batik ini juga menjual kain batik, pakaian dan suvenir buatan tangan bermotif khas Bintan, serta menerima pesanan khusus.",
     "Pemula, anak-anak, keluarga maupun rombongan semuanya dipersilakan."
    ],
+   "logoAlt": "Logo Rumah Batik Bintan dengan motif bunga batik berwarna emas dan tulisan Rumah Batik Bintan",
    "photos": [
     "Bangunan workshop Rumah Batik Bintan yang terbuka, di atas foto anak-anak dan orang dewasa yang sedang membatik dengan lilin",
     "Tiga pengunjung bercelemek menorehkan lilin pada kain yang dibentangkan di rangka kayu",
