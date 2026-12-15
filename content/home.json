@@ -1,0 +1,54 @@
+{
+  "headline": {
+    "en": "Find the hidden side of Bintan",
+    "id": "Temukan sisi tersembunyi Bintan",
+    "zh": "发现民丹岛的隐秘之美"
+  },
+  "tagline": {
+    "en": "Nature · Culture · Community",
+    "id": "Alam · Budaya · Masyarakat",
+    "zh": "自然 · 文化 · 社区"
+  },
+  "intro": {
+    "en": "Six local places across the island, run by the people who live there. Pick a site to read about it, see where it is and get in touch with its hosts.",
+    "id": "Enam tempat lokal di penjuru Bintan, dikelola oleh warga yang tinggal di sana. Pilih salah satu tempat untuk membaca kisahnya, melihat lokasinya, dan menghubungi pengelolanya.",
+    "zh": "探索岛上六处由当地居民经营的特色景点。点击一个景点，查看它的具体位置，了解景点背后的故事，并联系当地的经营者获取详细信息。"
+  },
+  "heroPhoto": {
+    "image": "/assets/images/hero.jpg",
+    "alt": {
+      "en": "Low tide on Bintan's coast at sunset, with wet sand, palm trees and a cloudy sky",
+      "id": "Air laut surut di pantai Bintan saat matahari terbenam, dengan pasir basah, pohon kelapa dan langit berawan",
+      "zh": "日落时分民丹海岸退潮，湿润的沙滩、椰子树和多云的天空"
+    }
+  },
+  "mapTitle": {
+    "en": "Where to find each site",
+    "id": "Lokasi setiap tempat",
+    "zh": "景点位置"
+  },
+  "mapText": {
+    "en": "Bintan is a short ferry ride from Singapore, in Indonesia’s Riau Islands. Away from the resorts, villages look after mangrove forests, keep bees, roast coffee over fire and draw batik by hand.",
+    "id": "Bintan terletak di Kepulauan Riau, Indonesia, dan mudah dicapai dengan feri dari Singapura. Jauh dari kawasan resor, desa-desa di sini merawat hutan mangrove, beternak lebah, menyangrai kopi di atas api dan membatik dengan tangan.",
+    "zh": "民丹岛位于印度尼西亚廖内群岛，从新加坡乘渡轮即可轻松抵达。这里远离度假村，宁静的村庄守护着红树林。 村民们与自然和谐共生， 保留着许多传统的生活方式：养蜂、用柴火烘焙咖啡，手工绘制蜡染。"
+  },
+  "sitesTitle": {
+    "en": "Six places to visit",
+    "id": "Enam tempat untuk dikunjungi",
+    "zh": "六个值得一游的地方"
+  },
+  "sitesIntro": {
+    "en": "Every place on the map, listed here too.",
+    "id": "Semua tempat yang ada di peta, juga tercantum di sini.",
+    "zh": "地图上的每个景点，也都列在这里。"
+  },
+  "badgeName": {
+    "en": "Bintan\nTourism Village",
+    "id": "Desa Wisata\nBintan",
+    "zh": "民丹旅游村"
+  },
+  "badgeLogo": {
+    "image": "/assets/images/forkom-deswita-logo.png"
+  },
+  "badgeLink": "https://www.instagram.com/forkomdeswita_bintan/"
+}

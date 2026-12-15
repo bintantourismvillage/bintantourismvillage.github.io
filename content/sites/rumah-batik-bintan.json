@@ -1,0 +1,311 @@
+{
+  "name": {
+    "en": "Rumah Batik Bintan",
+    "id": "",
+    "zh": ""
+  },
+  "menuName": {
+    "en": "Rumah Batik Bintan",
+    "id": "",
+    "zh": ""
+  },
+  "summary": {
+    "en": "Make your own batik in a two-hour workshop with local artisans in Ekang Anculai.",
+    "id": "Buat batik anda sendiri dalam workshop dua jam bersama perajin lokal di Ekang Anculai.",
+    "zh": "在 Ekang Anculai 村，跟着当地工匠用两小时亲手制作自己的蜡染作品。"
+  },
+  "description": {
+    "en": "At Rumah Batik Bintan, an edu-tourism centre in Ekang Anculai village, local artisans guide you through the traditional art of batik making. Start by learning about Bintan’s batik motifs and their meanings, such as Batik Manes Bintan, the house’s cassava-leaf motif, which stands for simplicity, strength and village life. Its patterns include Manes Lestari, Manes Anculai, Surya Kencana, Kembang Sari and Sulur Kembar.\n\nThen create your own design: draw it by hand with a canting (batik tulis), use the house’s handmade stamps (batik cap), or combine both techniques (batik kombinasi). During the workshop of about two hours, you’ll apply wax, dye your fabric and take your finished piece home once it is dry.\n\nThe house also sells handmade batik cloth, clothing and souvenirs in Bintan motifs, and takes custom orders.\n\nBeginners, children, families and groups are all welcome.",
+    "id": "Di Rumah Batik Bintan, pusat eduwisata di Desa Ekang Anculai, perajin lokal akan memandu anda mengenal seni membatik tradisional. Mulailah dengan mempelajari motif-motif batik Bintan beserta maknanya, seperti Batik Manes Bintan, motif daun singkong khas rumah batik ini yang melambangkan kesederhanaan, kekuatan dan kehidupan desa. Polanya antara lain Manes Lestari, Manes Anculai, Surya Kencana, Kembang Sari dan Sulur Kembar.\n\nSetelah itu, buat desain anda sendiri: gambar dengan tangan memakai canting (batik tulis), gunakan cap buatan tangan milik rumah batik (batik cap), atau padukan keduanya (batik kombinasi). Dalam workshop sekitar dua jam, anda akan menggambar motif dengan lilin, mewarnai kain, lalu membawa pulang hasil karya anda setelah kering.\n\nRumah batik ini juga menjual kain batik, pakaian dan suvenir buatan tangan bermotif khas Bintan, serta menerima pesanan khusus.\n\nPemula, anak-anak, keluarga maupun rombongan semuanya dipersilakan.",
+    "zh": "Rumah Batik Bintan 是位于 Ekang Anculai 村的科普旅游中心，当地工匠会带你了解传统蜡染（batik）工艺。首先游客们可以了解民丹的蜡染图案及其含义，例如本馆的木薯叶图案 Batik Manes Bintan，象征朴实、坚韧与乡村生活。其他图案还包括 Manes Lestari、Manes Anculai、Surya Kencana、Kembang Sari 和 Sulur Kembar。\n\n你还可以设计属于你的作品：用传统工具canting蘸取热蜡手绘（batik tulis），用馆内手工制作的印章盖印（batik cap），或两者结合（batik kombinasi）。工作坊约两小时；完成上蜡和染色后，待布料晾干， 你就可以把作品带回家。 初学者、儿童和家庭都欢迎参加。\n\n这里还出售带有民丹图案的手工蜡染布、服装和纪念品，并接受定制。"
+  },
+  "photos": [
+    {
+      "image": "/assets/images/rumah-batik-bintan/cover.jpg",
+      "alt": {
+        "en": "Rumah Batik Bintan's open-sided workshop building, above photos of children and adults drawing batik with wax",
+        "id": "Bangunan workshop Rumah Batik Bintan yang terbuka, di atas foto anak-anak dan orang dewasa yang sedang membatik dengan lilin",
+        "zh": "Rumah Batik Bintan 的开放式工坊建筑，下方是儿童和成人用蜡绘制蜡染的照片"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/workshop-trio.jpg",
+      "alt": {
+        "en": "Three visitors in aprons tracing wax patterns onto cloth stretched on a wooden frame",
+        "id": "Tiga pengunjung bercelemek menorehkan lilin pada kain yang dibentangkan di rangka kayu",
+        "zh": "三位系着围裙的游客在木架上绷好的布上描蜡"
+      },
+      "focus": 35,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/group-shirts.jpg",
+      "alt": {
+        "en": "A group of visitors holding up their colourful finished batik in front of the Rumah Batik Bintan building",
+        "id": "Rombongan pengunjung memamerkan batik warna-warni hasil karya mereka di depan bangunan Rumah Batik Bintan",
+        "zh": "一群游客在 Rumah Batik Bintan 建筑前展示他们完成的彩色蜡染作品"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/family-canting.jpg",
+      "alt": {
+        "en": "A family with a young child drawing a batik pattern together with a canting",
+        "id": "Sebuah keluarga dengan anak kecil menggambar motif batik bersama memakai canting",
+        "zh": "一家人和小孩一起用 canting 绘制蜡染图案"
+      },
+      "focus": 90,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/yellow-cloth.jpg",
+      "alt": {
+        "en": "Large yellow cloths printed with batik cap motifs, stretched on frames inside the workshop",
+        "id": "Kain kuning besar bermotif batik cap yang dibentangkan di rangka di dalam workshop",
+        "zh": "工坊里绷在木架上的大幅黄色布料，上面印着蜡染印花（batik cap）图案"
+      },
+      "focus": 65,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/finished-paintings.jpg",
+      "alt": {
+        "en": "Three smiling visitors in aprons showing the colourful batik paintings they made",
+        "id": "Tiga pengunjung bercelemek tersenyum memamerkan lukisan batik warna-warni buatan mereka",
+        "zh": "三位系着围裙的游客微笑着展示自己完成的彩色蜡染画"
+      },
+      "focus": 20,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/women-canting.jpg",
+      "alt": {
+        "en": "Local women working together with canting on a large cloth printed with leaf motifs",
+        "id": "Para perempuan setempat bersama-sama mencanting kain besar bermotif daun",
+        "zh": "当地妇女们一起用 canting 在印有叶子图案的大块布料上描蜡"
+      },
+      "focus": 50,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/batik-display.jpg",
+      "alt": {
+        "en": "A finished red, orange and blue batik cloth hanging on a wooden stand",
+        "id": "Kain batik jadi berwarna merah, oranye dan biru yang digantung di rak kayu",
+        "zh": "挂在木架上的成品蜡染布，红、橙、蓝相间"
+      },
+      "focus": 40,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/shop.jpg",
+      "alt": {
+        "en": "The Rumah Batik Bintan shop, with colourful batik shirts, dresses and cloths on display",
+        "id": "Toko Rumah Batik Bintan, dengan kemeja, gaun dan kain batik berwarna-warni yang dipajang",
+        "zh": "Rumah Batik Bintan 店铺，陈列着色彩缤纷的蜡染衬衫、连衣裙和布料"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/drying.jpg",
+      "alt": {
+        "en": "Brightly coloured hand-painted batik cloths hanging on a line to dry inside the workshop",
+        "id": "Kain batik lukis berwarna cerah dijemur di tali di dalam bengkel",
+        "zh": "工坊内晾在绳子上的鲜艳手绘蜡染布"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/canting.jpg",
+      "alt": {
+        "en": "Visitors tracing wax patterns with a canting onto cloth stretched in embroidery hoops",
+        "id": "Pengunjung menorehkan pola malam dengan canting di atas kain yang dibentangkan pada ram sulam",
+        "zh": "游客用蜡笔 canting 在绷架上的布料上描绘蜡图案"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/wax-stove.jpg",
+      "alt": {
+        "en": "A small stove heating a pan of batik wax, with canting pens and cloth hoops beside it",
+        "id": "Kompor kecil memanaskan wajan berisi malam batik, dengan canting dan ram kain di sampingnya",
+        "zh": "小炉子上加热着一锅蜡染用蜡，旁边放着蜡笔和绷架"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/stamps.jpg",
+      "alt": {
+        "en": "Shelves of metal batik stamps used for batik cap",
+        "id": "Rak berisi cap batik dari logam yang dipakai untuk batik cap",
+        "zh": "摆满金属蜡染印章的架子，用于盖印蜡染（batik cap）"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/rumah-batik-bintan/stamped-cloth.jpg",
+      "alt": {
+        "en": "White cloth stamped in brown wax with rows of cassava-leaf motifs",
+        "id": "Kain putih yang dicap dengan malam cokelat berisi deretan motif daun singkong",
+        "zh": "用棕色蜡印满一排排木薯叶图案的白布"
+      },
+      "focus": null,
+      "whole": false
+    }
+  ],
+  "logo": {
+    "image": "/assets/images/rumah-batik-bintan/logo.jpg",
+    "alt": {
+      "en": "Rumah Batik Bintan logo with a gold batik flower motif and the words Rumah Batik Bintan",
+      "id": "",
+      "zh": "Rumah Batik Bintan 标志，金色蜡染花卉图案和文字 Rumah Batik Bintan"
+    }
+  },
+  "contacts": [
+    {
+      "type": "whatsapp",
+      "person": "",
+      "value": "+62 851-7991-5856"
+    },
+    {
+      "type": "instagram",
+      "person": "",
+      "value": "@rumahbatik_bintan"
+    }
+  ],
+  "website": "https://rumahbatikbintan.com",
+  "map": {
+    "link": "https://maps.app.goo.gl/fgQCp3aKtRxugno27",
+    "coordinates": "1.060801, 104.3760831",
+    "pinX": 423,
+    "pinY": 442
+  },
+  "address": {
+    "en": "Desa Ekang Anculai, Kec. Teluk Sebong, Bintan, Kepulauan Riau 29154",
+    "id": "",
+    "zh": ""
+  },
+  "hours": {
+    "text": {
+      "en": "Open every day, 6.00 am – 11.00 pm (WIB)",
+      "id": "Buka setiap hari, pukul 06.00 – 23.00 WIB",
+      "zh": "每天营业，06:00 – 23:00（西印尼时间 WIB）"
+    },
+    "source": {
+      "en": "Google Maps listing, checked 14 December 2026",
+      "id": "Google Maps, dicek 14 Desember 2026",
+      "zh": "Google 地图，2026 年 12 月 14 日查询"
+    }
+  },
+  "accessNote": {
+    "en": "",
+    "id": "",
+    "zh": ""
+  },
+  "accessVia": "",
+  "steps": {
+    "title": {
+      "en": "Your batik workshop, step by step",
+      "id": "Workshop batik anda, langkah demi langkah",
+      "zh": "蜡染工作坊步骤"
+    },
+    "items": [
+      {
+        "heading": {
+          "en": "Learn",
+          "id": "Belajar",
+          "zh": "了解"
+        },
+        "text": {
+          "en": "Meet the artisans and hear the story of Batik Manes Bintan, the cassava-leaf motif.",
+          "id": "Berkenalan dengan para perajin dan dengarkan kisah Batik Manes Bintan, motif daun singkong.",
+          "zh": "认识工匠，听听木薯叶图案 Batik Manes Bintan 的故事。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Draw",
+          "id": "Menggambar",
+          "zh": "绘图"
+        },
+        "text": {
+          "en": "Sketch your pattern on cotton, or build it from hand-made stamps.",
+          "id": "Buat sketsa pola di kain katun, atau susun dari cap buatan tangan.",
+          "zh": "在棉布上画出图案，或用手工印章拼出图案。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Wax",
+          "id": "Mencanting",
+          "zh": "上蜡"
+        },
+        "text": {
+          "en": "Trace your lines in hot wax with a canting, the traditional batik pen.",
+          "id": "Telusuri garis-garis anda dengan malam panas memakai canting, pena batik tradisional.",
+          "zh": "用传统蜡染笔 canting 蘸热蜡描出线条。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Dye & take home",
+          "id": "Mewarnai & bawa pulang",
+          "zh": "染色并带回家"
+        },
+        "text": {
+          "en": "Colour your cloth, then take your finished piece home once it’s dry.",
+          "id": "Warnai kain anda, lalu bawa pulang hasil karya anda setelah kering.",
+          "zh": "给布料染色，晾干后即可把作品带回家。"
+        }
+      }
+    ],
+    "video": "",
+    "poster": "",
+    "label": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    }
+  },
+  "flyer": {
+    "title": {
+      "en": "Rumah Batik Bintan flyer",
+      "id": "Brosur Rumah Batik Bintan",
+      "zh": "Rumah Batik Bintan 宣传单"
+    },
+    "file": {
+      "en": "/assets/docs/rumah-batik-bintan-flyer.pdf",
+      "id": "/assets/docs/rumah-batik-bintan-flyer-id.pdf",
+      "zh": "/assets/docs/rumah-batik-bintan-flyer-ch.pdf"
+    },
+    "pages": {
+      "en": [
+        "/assets/docs/rumah-batik-bintan-flyer-p1.jpg",
+        "/assets/docs/rumah-batik-bintan-flyer-p2.jpg"
+      ],
+      "id": [
+        "/assets/docs/rumah-batik-bintan-flyer-id-p1.jpg",
+        "/assets/docs/rumah-batik-bintan-flyer-id-p2.jpg"
+      ],
+      "zh": [
+        "/assets/docs/rumah-batik-bintan-flyer-ch-p1.jpg",
+        "/assets/docs/rumah-batik-bintan-flyer-ch-p2.jpg"
+      ]
+    }
+  },
+  "approved": true,
+  "order": 3,
+  "art": {
+    "colour": "#fbe3ea",
+    "icon": "batik",
+    "tag": "Culture"
+  }
+}

@@ -4,30 +4,25 @@
  *
  *   node tools/build.js
  *
- * 1. Reads Markdown prose plus js/sites-data.js structured data, then checks every record.
+ * 1. Reads content/sites/*.json and content/home.json (the files Pages CMS edits) and checks every record.
  *    If anything required is wrong it stops and changes nothing.
- * 2. Rewrites the menu and site cards on index.html so they match the data.
+ * 2. Rewrites the menu, site cards and editable text on index.html, and js/sites-data.js (used by the map).
  * 3. Writes one page per site to sites/<slug>.html.
- * 4. Does the same in Bahasa Indonesia (id/) and Mandarin (zh/), using the
- *    translations in js/lang/id.js and js/lang/zh.js.
+ * 4. Does the same in Bahasa Indonesia (id/) and Mandarin (zh/). Labels and buttons come from
+ *    js/lang/id.js and js/lang/zh.js.
  *
- * Run it after every content or structured-data change, then upload the whole folder.
+ * GitHub runs this by itself after every change (see .github/workflows/build.yml).
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const { readSiteMarkdown } = require(path.join(__dirname, 'content.js'));
-const RAW_SITES = require(path.join(ROOT, 'js/sites-data.js'));
-const mergeContent = (site, markdown) => {
-  if (!markdown) return site;
-  return Object.assign({}, site, markdown, markdown.steps ? { steps: Object.assign({}, site.steps || {}, markdown.steps) } : {});
-};
-const SITES = RAW_SITES.map(site => mergeContent(site, readSiteMarkdown('en', site.slug)));
+const { readContent, tx, str } = require(path.join(__dirname, 'content.js'));
+const { sites: SITES, text: SITE_TEXT, home: HOME, errors: contentErrors } = readContent();
 const { esc, hasValidLocation, hasMapSpot, MAP, dirURL, mapSVG, picture, glyph, XY, uiFor, t, localize } = require(path.join(ROOT, 'js/shared.js'));
 
 // ---------- 1. Validate ----------
-const errors = [], warnings = [];
+const errors = [...contentErrors], warnings = [];
 const isHttps = u => { try { return new URL(u).protocol === 'https:'; } catch { return false; } };
 const okHref = h => /^(tel:\+?[0-9]{6,}|mailto:[^@\s]+@[^@\s]+\.[^@\s]+)$/.test(h) || isHttps(h);
 const slugs = new Set();
@@ -39,14 +34,16 @@ SITES.forEach((s, i) => {
   if (slugs.has(s.slug)) errors.push(`${where}: slug "${s.slug}" is used twice`);
   slugs.add(s.slug);
   const hasLatLng = s.lat !== undefined || s.lng !== undefined;
-  if (hasLatLng && !hasValidLocation(s)) errors.push(`${where}: lat/lng outside Bintan, so directions would be wrong`);
-  if (!hasLatLng && !s.directionsUrl && !s.accessNote) errors.push(`${where}: needs lat/lng, a directionsUrl or an accessNote so visitors can find it`);
-  if (s.directionsUrl && !isHttps(s.directionsUrl)) errors.push(`${where}: directionsUrl must be a full https:// link`);
+  if (hasLatLng && !hasValidLocation(s)) errors.push(`${where}: the map coordinates are outside Bintan. Check that the two numbers are the right way round`);
+  if (!hasLatLng && !s.directionsUrl && !s.accessNote) errors.push(`${where}: needs map coordinates, a Google Maps link or a note on how to get there`);
+  if (s.directionsUrl && !isHttps(s.directionsUrl)) errors.push(`${where}: the Google Maps link must be a full https:// link`);
   if (s.accessVia && !SITES.some(o => o.slug === s.accessVia)) errors.push(`${where}: accessVia "${s.accessVia}" is not a site slug`);
   if (s.video && s.video.src && !/^https?:/.test(s.video.src) && !fs.existsSync(path.join(ROOT, 'sites', s.video.src))) errors.push(`${where}: video file not found: ${s.video.src}`);
   if (s.steps && s.steps.video && s.steps.video.src && !fs.existsSync(path.join(ROOT, 'sites', s.steps.video.src))) errors.push(`${where}: step video file not found: ${s.steps.video.src}`);
+  [s.logo && s.logo.src, s.flyer && s.flyer.src, ...((s.flyer && s.flyer.pages) || []), ...['id', 'zh'].flatMap(c => { const o = SITE_TEXT[c][s.slug]; return [o.flyerSrc, ...(o.flyerPages || [])]; }), s.video && s.video.poster, s.steps && s.steps.video && s.steps.video.poster]
+    .filter(Boolean).forEach(f => { if (!/^https?:/.test(f) && !fs.existsSync(path.join(ROOT, 'sites', f))) errors.push(`${where}: file not found: ${f.replace('../', '')}`); });
   if (s.video && !s.video.src) warnings.push(`${where}: video not added yet, showing a "coming soon" box`);
-  if (!hasMapSpot(s)) errors.push(`${where}: mapX/mapY missing or outside the map picture (${MAP.width} x ${MAP.height}), so no pin can be shown`);
+  if (!hasMapSpot(s)) errors.push(`${where}: no place for its pin on the map. Fill in the map coordinates, or a pin position inside ${MAP.width} x ${MAP.height}`);
   if (!s.summary) errors.push(`${where}: missing summary`);
   if (!Array.isArray(s.description) || !s.description.length) errors.push(`${where}: missing description`);
   (s.photos || []).forEach((p, j) => {
@@ -68,7 +65,7 @@ warnings.forEach(w => console.warn('  note: ' + w));
 const warnCount = warnings.length;
 if (errors.length) {
   errors.forEach(e => console.error('  ERROR: ' + e));
-  console.error(`\n${errors.length} problem(s) found. Nothing was written. Fix js/sites-data.js and run again.`);
+  console.error(`\n${errors.length} problem(s) found. Nothing was written. Correct them in Pages CMS (or content/) and run again.`);
   process.exit(1);
 }
 
@@ -78,21 +75,17 @@ if (errors.length) {
 const LANGS = [
   { code: 'en', htmlLang: 'en', name: 'English', short: 'EN', dir: '' },
   { code: 'id', htmlLang: 'id', name: 'Bahasa Indonesia', short: 'ID', dir: 'id/', locale: 'id_ID' },
-  // skip: true = the build leaves zh/ alone (it is being edited by hand). Set to false to rebuild zh/ from js/lang/zh.js.
-  { code: 'zh', htmlLang: 'zh-Hans', name: '中文', short: '中文', dir: 'zh/', locale: 'zh_CN', skip: true }
+  { code: 'zh', htmlLang: 'zh-Hans', name: '中文', short: '中文', dir: 'zh/', locale: 'zh_CN',
+    // Chinese characters need their own font, loaded after the main one.
+    font: 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap' }
 ];
 LANGS.forEach(L => { L.data = L.code === 'en' ? null : require(path.join(ROOT, 'js/lang', `${L.code}.js`)); });
-LANGS.filter(L => L.data).forEach(L => {
-  L.data.sites ||= {};
-  SITES.forEach(site => { L.data.sites[site.slug] = mergeContent(L.data.sites[site.slug] || {}, readSiteMarkdown(L.code, site.slug)); });
-});
-const BUILT = LANGS.filter(L => !L.skip);   // languages this run writes (all of them still appear in the language switch)
+LANGS.filter(L => L.data).forEach(L => { L.data.sites = SITE_TEXT[L.code]; });
+const BUILT = LANGS;
 
 // Missing translations are not errors: English shows instead. List them so they can be filled in.
 BUILT.filter(L => L.data).forEach(L => SITES.forEach(s => {
-  const tr = (L.data.sites || {})[s.slug];
-  if (!tr) return warnings.push(`${L.name}: ${s.name} has no translation yet, showing English`);
-  if ((tr.description || []).length && tr.description.length !== s.description.length) console.warn(`  note: ${L.name}: ${s.name} has ${tr.description.length} translated paragraphs but ${s.description.length} in English. Check js/lang/${L.code}.js.`);
+  ['summary', 'description'].forEach(k => { if (!L.data.sites[s.slug][k]) warnings.push(`${L.name}: ${s.name} has no ${k} yet, showing English`); });
 }));
 
 // The language switch in the menu bar. `fromRoot` is the path from this page back to the main folder;
@@ -134,20 +127,39 @@ const indexPath = path.join(ROOT, 'index.html');
 const SOURCE_HTML = fs.readFileSync(indexPath, 'utf8');
 if (!SOURCE_HTML.includes('<!-- LANG-SWITCH:START')) { console.error('ERROR: index.html is missing the LANG-SWITCH markers (inside the header, after </nav>).'); process.exit(1); }
 
+// Text, pictures and links on the home page that can be changed in Pages CMS (content/home.json).
+// In index.html they are marked data-edit="<field>" (text), data-edit-img (picture) or data-edit-href (link).
+const homeText = (key, L) => tx(HOME[key], L.code) || tx(HOME[key], 'en');
+const homeImg = key => str((HOME[key] || {}).image).replace(/^\/+/, '');
+['heroPhoto', 'badgeLogo'].forEach(k => { if (homeImg(k) && !fs.existsSync(path.join(ROOT, homeImg(k)))) errors.push(`Home page: picture not found: ${homeImg(k)}`); });
+if (str(HOME.badgeLink) && !isHttps(str(HOME.badgeLink))) errors.push('Home page: the badge link must be a full https:// link');
+const noMarks = html => html.replace(/ data-edit(?:-img|-href)?="\w+"/g, '');   // only index.html needs the marks
+const attr = (tag, name, v) => tag.replace(new RegExp(`(\\s${name}=")[^"]*"`), (_, a) => `${a}${esc(v)}"`);
+const applyHome = (html, L) => html
+  .replace(/(<(\w+)[^>]*\sdata-edit="(\w+)"[^>]*>)[\s\S]*?(<\/\2>)/g, (m, open, _t, key, close) => (homeText(key, L) ? open + esc(homeText(key, L)).replace(/\r?\n/g, '<br>') + close : m))
+  .replace(/<img[^>]*\sdata-edit-img="(\w+)"[^>]*>/g, (m, key) => {
+    const p = HOME[key] || {}, alt = tx(p.alt, L.code) || tx(p.alt, 'en');
+    return alt ? attr(homeImg(key) ? attr(m, 'src', homeImg(key)) : m, 'alt', alt) : homeImg(key) ? attr(m, 'src', homeImg(key)) : m;
+  })
+  .replace(/<a[^>]*\sdata-edit-href="(\w+)"[^>]*>/g, (m, key) => (str(HOME[key]) ? attr(m, 'href', str(HOME[key])) : m));
+
+const fontLink = L => (L.font ? `<link href="${L.font}" rel="stylesheet">\n` : '');
+
 const homeFor = L => {
   const UI = uiFor(L.data), S = localize(SITES, L.data);
   const cards = S.map(s => `<li><a class="card" href="sites/${esc(s.slug)}.html">${picture(s, 0, true)}<h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p></a></li>`).join('\n');
   const siteLinks = S.map(s => `<li><a href="sites/${esc(s.slug)}.html">${esc(s.navName || s.name)}</a></li>`).join('\n');
   const navItems = `<li><a class="home" href="index.html" aria-current="page">${esc(UI.home)}</a></li>
 <li class="sites-menu"><details><summary>${esc(UI.sites)}</summary><ul>${siteLinks}</ul></details></li>`;
-  let html = L.data ? translateHome(SOURCE_HTML, L) : SOURCE_HTML;
+  let html = applyHome(L.data ? translateHome(SOURCE_HTML, L) : SOURCE_HTML, L);
   html = fill(fill(html, 'SITE-NAV', navItems), 'SITE-CARDS', cards);
   if (html.includes('<!-- SITE-CIRCLES:START')) html = fill(html, 'SITE-CIRCLES', S.map(s => `<li><a class="circle" href="sites/${esc(s.slug)}.html">${glyph(s)}<span>${esc(s.name)}</span></a></li>`).join('\n'));
   html = setSwitch(html, langSwitch(L, L.dir ? '../' : '', 'index.html'));
   if (L.data) {
-    html = html
+    html = noMarks(html)
       .replace(/<html lang="[^"]*"[^>]*>/, `<html lang="${L.htmlLang}" data-lang="${L.code}" data-root="../">`)
       .replace('<script src="js/home.js"></script>', `<script src="js/lang/${L.code}.js"></script>\n<script src="js/home.js"></script>`);
+    html = html.replace('<link rel="stylesheet" href="css/style.css">', m => fontLink(L) + m);
     if (L.locale && !html.includes('og:locale')) html = html.replace('<meta property="og:type"', `<meta property="og:locale" content="${L.locale}">\n<meta property="og:type"`);
     html = deeper(html);
   }
@@ -161,7 +173,7 @@ const isExternal = h => /^https?:/.test(h);
 
 // The header and footer are copied from each language's home page so the site pages always match it.
 const grab = (html, re, what) => { const m = html.match(re); if (!m) { console.error(`ERROR: could not find the ${what} in index.html.`); process.exit(1); } return m[0]; };
-const toSitePage = html => html
+const toSitePage = html => noMarks(html)
   .replace(/src="(?=(?:assets|css|js)\/)/g, 'src="../')   // pictures in the header (e.g. the logo) sit one folder up from sites/
   .replace(/href="(\.\.\/)?index\.html"/g, (m, up) => `href="${up || ''}../index.html"`)
   .replace(/href="sites\//g, 'href="')
@@ -204,11 +216,11 @@ ${LANGS.map(o => `<link rel="alternate" hreflang="${o.htmlLang}" href="${up}${o.
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+${fontLink(L)}<link rel="stylesheet" href="../css/style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<!-- Generated by tools/build.js from js/sites-data.js${L.data ? ` and js/lang/${L.code}.js` : ''}. Edit those files, not this page. -->
+<!-- Generated by tools/build.js from content/sites/${s.slug}.json. Edit that file (or use Pages CMS), not this page. -->
 <a class="skip" href="#main">${esc(UI.skip)}</a>
 
 ${HEADER}
@@ -281,6 +293,18 @@ if (errors.length) {
 }
 warnings.slice(warnCount).forEach(w => console.warn('  note: ' + w));
 
+// The same records for the browser: the home page map and its pop-ups use them.
+const forBrowser = v => JSON.stringify(v, null, 1).replace(/</g, '\\u003c');
+fs.writeFileSync(path.join(ROOT, 'js/sites-data.js'), `/* Generated by tools/build.js from content/sites/*.json. Do not edit: change the site in Pages CMS or in content/sites/. */
+(function (root) {
+  const SITES = ${forBrowser(SITES)};
+  const TEXT = ${forBrowser(SITE_TEXT)};
+  root.SITES = SITES;
+  root.BINTAN_LANG = root.BINTAN_LANG || {};
+  Object.keys(TEXT).forEach(code => { root.BINTAN_LANG[code] = Object.assign({}, root.BINTAN_LANG[code], { sites: TEXT[code] }); });
+})(typeof window !== 'undefined' ? window : globalThis);
+`);
+
 BUILT.forEach(L => {
   const S = localize(SITES, L.data);
   const base = path.join(ROOT, L.dir);
@@ -294,4 +318,3 @@ BUILT.forEach(L => {
 });
 
 console.log(`\nBuilt ${SITES.length} site pages and the home page in ${BUILT.map(L => L.name).join(', ')}.`);
-LANGS.filter(L => L.skip).forEach(L => console.log(`(${L.name}: ${L.dir} was left unchanged. It is set to skip in tools/build.js.)`));

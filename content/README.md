@@ -1,28 +1,14 @@
 # Website content
 
-These Markdown files contain the visitor-facing prose for each site. The folder is split by language:
+These files hold everything that can be edited in [Pages CMS](https://pagescms.org):
 
-- `content/en/sites/` — English
-- `content/id/sites/` — Bahasa Indonesia
-- `content/zh/sites/` — Simplified Chinese
+- `content/sites/<site>.json`: one file per site, with its text, photos, logo, contacts, map, opening hours, steps, videos and flyer.
+- `content/home.json`: the home page headline, big photo, text and round badge.
 
-Each file uses this small structure. The front matter is what Pages CMS presents as form fields; the body is a rich-text Markdown field.
+Text is stored once per language: `en` (English), `id` (Bahasa Indonesia) and `zh` (Mandarin). If `id` or `zh` is blank, the page shows the English.
 
-```md
----
-title: "Site name"
-summary: "One-sentence summary for the card and page header."
----
+Contacts are stored the way people write them (`+62 812-3456-7890`, `@name`). `tools/content.js` turns them into links.
 
-## About
+After a change, GitHub runs `node tools/build.js` and updates the pages by itself. If something is wrong, such as a missing photo, the build stops, lists the problem under **Actions** on GitHub, and leaves the pages as they were.
 
-One paragraph.
-
-Another paragraph.
-
-## Steps
-
-1. **Step heading** — What visitors do.
-```
-
-Edit these files for summaries, descriptions and workshop steps. Edit `js/sites-data.js` for locations, photos, contacts, links, opening hours and approval status. Then run `npm run build` to render the Markdown into the public HTML pages.
+The form itself is set up in `.pages.yml`. Labels and buttons are translated in `js/lang/id.js` and `js/lang/zh.js`.

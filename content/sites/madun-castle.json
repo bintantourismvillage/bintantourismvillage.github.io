@@ -1,0 +1,147 @@
+{
+  "name": {
+    "en": "Madun Castle",
+    "id": "",
+    "zh": ""
+  },
+  "menuName": {
+    "en": "Madun Castle",
+    "id": "",
+    "zh": ""
+  },
+  "summary": {
+    "en": "A castle built over 20 years from rubbish Pak Madun collected on the beach.",
+    "id": "Istana yang dibangun selama 20 tahun dari sampah yang dikumpulkan Pak Madun di pantai.",
+    "zh": "Pak Madun 耗时 20 年，用在海滩上捡来的垃圾建成的城堡。"
+  },
+  "description": {
+    "en": "For 20 years, Pak Madun has collected rubbish from the beach to build his castle. Every creation comes from his own unique sense of art and imagination, even though he has not seen the world outside or had any formal art training.\n\nThe castle is his personal way of helping to protect nature, and a striking reminder of how much waste washes up on Bintan’s shores.",
+    "id": "Selama 20 tahun, Pak Madun mengumpulkan sampah dari pantai untuk membangun istananya. Setiap karyanya lahir dari cita rasa seni dan imajinasinya sendiri yang unik, meskipun ia belum pernah melihat dunia luar atau belajar seni di sekolah.\n\nIstana ini adalah caranya sendiri untuk ikut menjaga alam, sekaligus pengingat yang mencolok tentang banyaknya sampah yang terdampar di pantai-pantai Bintan.",
+    "zh": "20 年来，Pak Madun 一直从海滩上收集垃圾，用来建造他的城堡。每一件作品都源于他独特的艺术感和想象力，尽管他从未见过外面的世界，也没有受过正规的艺术训练。\n\n这座城堡用海上垃圾建成的城堡， 是他以自己的方式守护自然的成果，也让人直观意识到有多少垃圾被冲上民丹的海岸。"
+  },
+  "photos": [
+    {
+      "image": "/assets/images/madun-castle/cover.jpg",
+      "alt": {
+        "en": "Driftwood sculptures and old floats in front of Pak Madun’s wooden huts, with an orange life ring on the roof and palm trees behind",
+        "id": "Patung-patung kayu apung dan pelampung bekas di depan pondok-pondok kayu Pak Madun, dengan ban pelampung oranye di atap dan pohon kelapa di belakangnya",
+        "zh": "Pak Madun 的木屋前摆满漂流木雕塑和旧浮球，屋顶挂着橙色救生圈，后面是椰子树"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/madun-castle/hut.jpg",
+      "alt": {
+        "en": "A small hut built from driftwood and planks, decorated with a life ring, buoys and signs found on the beach",
+        "id": "Pondok kecil dari kayu apung dan papan, dihiasi ban pelampung, pelampung dan papan nama yang ditemukan di pantai",
+        "zh": "用漂流木和木板搭成的小屋，装饰着从海滩捡来的救生圈、浮标和标牌"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/madun-castle/path.jpg",
+      "alt": {
+        "en": "A grassy path through tall grass and coconut palms leading to the castle",
+        "id": "Jalan setapak berumput di antara rumput tinggi dan pohon kelapa menuju istana",
+        "zh": "穿过高草和椰林、通往城堡的草地小路"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/madun-castle/tower.jpg",
+      "alt": {
+        "en": "A tall tower of twisted driftwood, blue drums and a basketball, with a hut on top among the palms",
+        "id": "Menara tinggi dari kayu apung yang meliuk, drum biru dan bola basket, dengan pondok di puncaknya di antara pohon kelapa",
+        "zh": "由扭曲的漂流木、蓝色水桶和一个篮球堆成的高塔，顶上有一间小屋，四周是棕榈树"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/madun-castle/courtyard.jpg",
+      "alt": {
+        "en": "A grassy courtyard lined with driftwood fences and huts",
+        "id": "Halaman berumput yang dikelilingi pagar kayu apung dan pondok-pondok",
+        "zh": "四周围着漂流木栅栏和小屋的草地庭院"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/madun-castle/floats.jpg",
+      "alt": {
+        "en": "Close-up of driftwood, coloured fishing floats and other washed-up objects built into the castle",
+        "id": "Tampak dekat kayu apung, pelampung jaring berwarna-warni dan benda-benda lain dari laut yang dirangkai menjadi bagian istana",
+        "zh": "特写：嵌在城堡里的漂流木、彩色渔网浮球和其他被冲上岸的物品"
+      },
+      "focus": null,
+      "whole": false
+    }
+  ],
+  "contacts": [
+    {
+      "type": "phone",
+      "person": "Pak Iwan",
+      "value": "+62 813-7263-6070"
+    },
+    {
+      "type": "instagram",
+      "person": "Pak Iwan",
+      "value": "@iwanwinarto_"
+    },
+    {
+      "type": "email",
+      "person": "",
+      "value": "iwanpengudangbintanmangrove@gmail.com"
+    }
+  ],
+  "website": "",
+  "map": {
+    "link": "https://maps.app.goo.gl/6362KgKzxxedb9FT8",
+    "coordinates": "1.1904249, 104.5512055",
+    "pinX": 852,
+    "pinY": 137
+  },
+  "address": {
+    "en": "",
+    "id": "",
+    "zh": ""
+  },
+  "hours": {
+    "text": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    },
+    "source": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    }
+  },
+  "accessNote": {
+    "en": "",
+    "id": "",
+    "zh": ""
+  },
+  "accessVia": "",
+  "video": {
+    "file": "/assets/videos/madun-castle-route.mp4",
+    "poster": "/assets/videos/madun-castle-route.jpg",
+    "caption": {
+      "en": "How to get to Pak Madun’s castle",
+      "id": "Cara menuju istana Pak Madun",
+      "zh": "如何前往 Pak Madun 的城堡"
+    }
+  },
+  "approved": true,
+  "order": 6,
+  "art": {
+    "colour": "#fbe1d3",
+    "icon": "castle",
+    "tag": "Culture"
+  }
+}

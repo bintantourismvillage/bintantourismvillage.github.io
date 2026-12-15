@@ -1,0 +1,161 @@
+{
+  "name": {
+    "en": "Pengudang Mangrove Tours",
+    "id": "",
+    "zh": ""
+  },
+  "menuName": {
+    "en": "Pengudang Mangrove",
+    "id": "",
+    "zh": ""
+  },
+  "summary": {
+    "en": "An eco-tourism village where you can tour the mangroves, go kayaking and plant a mangrove.",
+    "id": "Desa ekowisata dimana anda dapat menjelajahi hutan mangrove, berkayak dan menanam mangrove.",
+    "zh": "生态旅游村：乘船游览红树林、划皮划艇，还能亲手种下一棵红树。"
+  },
+  "description": {
+    "en": "Pengudang village set up its tourism to promote eco-tourism. For the community, tourism is not only a way to earn an income, but also a way to teach visitors and local people about the ecological value of coastal ecosystems such as mangroves, seagrass and coral reefs.\n\nLocal people may cut mangroves and make use of them, as long as they keep replanting so the forest stays sustainable. Money from eco-tourism helps fund mangrove rehabilitation, and the village is passing this knowledge on to the next generation.\n\nVisitors can join a mangrove tour, go kayaking and plant mangroves themselves.",
+    "id": "Desa Pengudang mengembangkan pariwisatanya untuk memajukan ekowisata. Bagi masyarakat, pariwisata bukan hanya sumber penghasilan, tetapi juga cara untuk mengajak pengunjung dan warga setempat memahami nilai ekologis ekosistem pesisir seperti mangrove, padang lamun dan terumbu karang.\n\nWarga boleh menebang dan memanfaatkan mangrove, asalkan terus menanam kembali agar hutannya tetap lestari. Pendapatan dari ekowisata membantu membiayai rehabilitasi mangrove, dan desa ini mewariskan pengetahuan tersebut kepada generasi berikutnya.\n\nPengunjung dapat ikut tur mangrove, berkayak dan menanam mangrove sendiri.",
+    "zh": "Pengudang 村发展旅游业是为了推广生态旅游。对村民来说，旅游不仅是收入来源，也是让游客和当地人了解红树林、海草床和珊瑚礁等沿海生态系统生态价值的方式。\n\n当地人希望在合理利用红树林资源的同时，持续修复和补种红树林，让森林得以永续。生态旅游的收入用于资助红树林修复，村子也在把这些知识传给下一代。\n\n在这里，游客可以参加红树林之旅、划皮划艇，并亲手种植红树。"
+  },
+  "photos": [
+    {
+      "image": "/assets/images/pengudang-mangrove-tours/sign-sunset.jpg",
+      "alt": {
+        "en": "The driftwood Pengudang Mangrove Bintan sign at sunset, with the sun setting over the water behind it",
+        "id": "Papan nama Pengudang Mangrove Bintan dari kayu apung saat matahari terbenam, dengan matahari tenggelam di atas air di belakangnya",
+        "zh": "日落时分用浮木制成的 Pengudang Mangrove Bintan 招牌，背后是水面上的落日"
+      },
+      "focus": 60,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/pengudang-mangrove-tours/cover.jpg",
+      "alt": {
+        "en": "A calm river winding through a tunnel of mangrove trees, reflected in the water",
+        "id": "Sungai tenang berkelok di bawah lorong pepohonan mangrove, terpantul di permukaan air",
+        "zh": "平静的河流蜿蜒穿过红树林形成的“隧道”，倒映在水中"
+      },
+      "focus": 50,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/pengudang-mangrove-tours/stilt-house.jpg",
+      "alt": {
+        "en": "A wooden house on stilts over the water with boats moored in front, among coconut palms",
+        "id": "Rumah panggung kayu di atas air dengan perahu tertambat di depannya, di antara pohon kelapa",
+        "zh": "椰林间建在水上的木制高脚屋，门前停着小船"
+      },
+      "focus": 50,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/pengudang-mangrove-tours/guide.jpg",
+      "alt": {
+        "en": "A guide in a sun hat holding up mangrove leaves to explain them",
+        "id": "Pemandu bertopi lebar mengangkat daun mangrove sambil menjelaskannya",
+        "zh": "戴遮阳帽的导游举着红树叶进行讲解"
+      },
+      "focus": 8,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/pengudang-mangrove-tours/trail-map.jpg",
+      "alt": {
+        "en": "An illustrated trail map board titled “Jelajah Bersama Rambo” showing the mangrove river route",
+        "id": "Papan peta jalur bergambar berjudul “Jelajah Bersama Rambo” yang menunjukkan rute sungai mangrove",
+        "zh": "标题为“Jelajah Bersama Rambo”的手绘路线图牌，标出红树林河道路线"
+      },
+      "focus": 55,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/pengudang-mangrove-tours/seedlings.jpg",
+      "alt": {
+        "en": "Young mangrove seedlings planted in rows on a tidal flat under a cloudy sky",
+        "id": "Bibit mangrove muda ditanam berbaris di dataran pasang surut di bawah langit berawan",
+        "zh": "多云天空下，滩涂上成排种植的红树幼苗"
+      },
+      "focus": 70,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/pengudang-mangrove-tours/display.jpg",
+      "alt": {
+        "en": "A glass display cabinet with shells, crafts and certificates",
+        "id": "Lemari pajangan kaca berisi kerang, kerajinan tangan dan sertifikat",
+        "zh": "陈列着贝壳、手工艺品和证书的玻璃展柜"
+      },
+      "focus": 60,
+      "whole": false
+    }
+  ],
+  "logo": {
+    "image": "/assets/images/pengudang-mangrove-tours/logo.png",
+    "alt": {
+      "en": "Pengudang Mangrove Bintan logo",
+      "id": "Logo Pengudang Mangrove Bintan",
+      "zh": "Pengudang Mangrove Bintan 标志"
+    }
+  },
+  "contacts": [
+    {
+      "type": "phone",
+      "person": "Pak Iwan",
+      "value": "+62 813-7263-6070"
+    },
+    {
+      "type": "instagram",
+      "person": "",
+      "value": "@pengudangmangrovebintan_"
+    },
+    {
+      "type": "instagram",
+      "person": "",
+      "value": "@iwanwinarto_"
+    },
+    {
+      "type": "email",
+      "person": "",
+      "value": "iwanpengudangbintanmangrove@gmail.com"
+    }
+  ],
+  "website": "",
+  "map": {
+    "link": "https://maps.app.goo.gl/n9pMrZ4rPxB8643J8",
+    "coordinates": "1.1681534, 104.4974207",
+    "pinX": 720,
+    "pinY": 203
+  },
+  "address": {
+    "en": "",
+    "id": "",
+    "zh": ""
+  },
+  "hours": {
+    "text": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    },
+    "source": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    }
+  },
+  "accessNote": {
+    "en": "",
+    "id": "",
+    "zh": ""
+  },
+  "accessVia": "",
+  "approved": true,
+  "order": 4,
+  "art": {
+    "colour": "#cdeceb",
+    "icon": "mangrove",
+    "tag": "Nature"
+  }
+}

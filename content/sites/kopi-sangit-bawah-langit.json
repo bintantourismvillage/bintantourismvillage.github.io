@@ -1,0 +1,133 @@
+{
+  "name": {
+    "en": "Kopi Sangit Bawah Langit",
+    "id": "",
+    "zh": ""
+  },
+  "menuName": {
+    "en": "Kopi Sangit",
+    "id": "",
+    "zh": ""
+  },
+  "summary": {
+    "en": "A local coffee plantation where you can see how coffee is grown and roasted, try pure Bintan coffee, and have a go at archery or an ATV ride.",
+    "id": "Kebun kopi lokal tempat anda bisa melihat cara kopi ditanam dan disangrai, mencicipi kopi murni Bintan, dan mencoba memanah atau naik ATV.",
+    "zh": "本地咖啡园：了解咖啡的种植和烘焙方法，品尝纯正的民丹咖啡，还能体验射箭或骑全地形车（ATV）。"
+  },
+  "description": {
+    "en": "Kopi Sangit Bawah Langit is a local coffee business with its own plantation of more than five hectares, growing coffee “under the open sky”. For over seven years the team has grown, picked, processed and roasted its own beans, and turned them into pure coffee powder with no additives.\n\nAt the plantation, visitors can learn about the different coffee varieties, see how ripe cherries are picked by hand, and try roasting coffee the traditional way. Take some home: the house blends are Kopi Sangit Regular (medium roast), Kopi Sangit Dark (dark roast) and Kopi Sangit Excelsa, a fruity, floral local variety.\n\nFor a change of pace, the site also offers activities such as archery and ATV rides.",
+    "id": "Kopi Sangit Bawah Langit adalah usaha kopi lokal dengan kebun sendiri seluas lebih dari lima hektare, tempat kopi tumbuh “di bawah langit terbuka”. Selama lebih dari tujuh tahun, timnya menanam, memetik, mengolah dan menyangrai biji kopinya sendiri, lalu mengolahnya menjadi bubuk kopi murni tanpa bahan tambahan.\n\nDi kebun, pengunjung dapat mengenal berbagai jenis kopi, melihat cara buah kopi yang matang dipetik dengan tangan, dan mencoba menyangrai kopi secara tradisional. Jangan lupa bawa pulang oleh-olehnya! Racikan andalan mereka adalah Kopi Sangit Regular (sangrai sedang), Kopi Sangit Dark (sangrai gelap) dan Kopi Sangit Excelsa, jenis lokal dengan aroma buah dan bunga.\n\nUntuk suasana yang berbeda, tempat ini juga menawarkan kegiatan seperti memanah dan naik ATV.",
+    "zh": "Kopi Sangit Bawah Langit 是一家本地咖啡企业，拥有面积超过五公顷的自家咖啡园，咖啡在“开阔的天空下”生长。七年多来，团队亲自种植、采摘、加工和烘焙咖啡豆，制成不含任何添加剂的纯咖啡粉。\n\n在咖啡园里，游客可以认识不同的咖啡品种，观看成熟的咖啡果如何手工采摘，并尝试用传统方法烘焙咖啡。参观结束后，还可以选购咖啡带回家：招牌产品有 中度烘焙的Kopi Sangit Regular、深度烘焙的Kopi Sangit Dark、以及带有果香和花香的本地品种 Kopi Sangit Excelsa。\n\n想换换节奏的话，这里还提供射箭和全地形车（ATV）等活动。"
+  },
+  "photos": [
+    {
+      "image": "/assets/images/kopi-sangit-bawah-langit/cover.jpg",
+      "alt": {
+        "en": "Coffee beans roasting in a pan over a wood fire, with smoke rising",
+        "id": "Biji kopi disangrai di wajan di atas tungku kayu, dengan asap mengepul",
+        "zh": "咖啡豆在柴火上的锅里烘焙，冒着烟"
+      },
+      "focus": 65,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/kopi-sangit-bawah-langit/activities.jpg",
+      "alt": {
+        "en": "A board of activity posters at Kopi Sangit: airsoft gun and pistol shooting, archery tag, paintball and a catapult shoot",
+        "id": "Papan berisi poster kegiatan di Kopi Sangit: menembak dengan senapan dan pistol airsoft, archery tag, paintball dan menembak dengan ketapel",
+        "zh": "Kopi Sangit 的活动海报板：气枪和气手枪射击、射箭对战（archery tag）、彩弹射击和弹弓射击"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/kopi-sangit-bawah-langit/drying-beans.jpg",
+      "alt": {
+        "en": "Coffee beans spread out to dry on a wooden drying rack",
+        "id": "Biji kopi dijemur di atas rak pengering kayu",
+        "zh": "摊在木制晾架上晒干的咖啡豆"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/kopi-sangit-bawah-langit/clay-pots.jpg",
+      "alt": {
+        "en": "Rows of brown clay coffee pots with lids on a wooden tray",
+        "id": "Deretan teko kopi tanah liat cokelat bertutup di atas nampan kayu",
+        "zh": "木托盘上一排排带盖的棕色陶制咖啡壶"
+      },
+      "focus": 40,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/kopi-sangit-bawah-langit/coffee-plant.jpg",
+      "alt": {
+        "en": "Clusters of green coffee cherries growing among the leaves of a coffee plant",
+        "id": "Gerombolan buah kopi hijau tumbuh di antara daun-daun tanaman kopi",
+        "zh": "咖啡树叶间一簇簇青绿色的咖啡果"
+      },
+      "focus": 75,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/kopi-sangit-bawah-langit/products.jpg",
+      "alt": {
+        "en": "Bags of Kopi Sangit coffee and boxes of drip coffee bags on a wooden shelf",
+        "id": "Kemasan kopi Kopi Sangit dan kotak kopi drip bag di rak kayu",
+        "zh": "木架上的 Kopi Sangit 袋装咖啡和挂耳咖啡盒"
+      },
+      "focus": null,
+      "whole": false
+    }
+  ],
+  "contacts": [
+    {
+      "type": "whatsapp",
+      "person": "",
+      "value": "+62 878-7684-3686"
+    },
+    {
+      "type": "instagram",
+      "person": "",
+      "value": "@kopisangitbintan"
+    }
+  ],
+  "website": "https://kopisangitbintan.com/",
+  "map": {
+    "link": "https://maps.app.goo.gl/y4rVDJGFJF95ZBATA",
+    "coordinates": "1.0982363, 104.3666793",
+    "pinX": 400,
+    "pinY": 352
+  },
+  "address": {
+    "en": "",
+    "id": "",
+    "zh": ""
+  },
+  "hours": {
+    "text": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    },
+    "source": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    }
+  },
+  "accessNote": {
+    "en": "",
+    "id": "",
+    "zh": ""
+  },
+  "accessVia": "",
+  "approved": true,
+  "order": 2,
+  "art": {
+    "colour": "#efe1d4",
+    "icon": "coffee",
+    "tag": "Food & drink"
+  }
+}

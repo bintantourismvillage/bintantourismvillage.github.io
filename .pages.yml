@@ -1,86 +1,360 @@
+# Settings for Pages CMS (https://pagescms.org): which parts of the website can be edited there.
+# Every save goes to GitHub, which then rebuilds the pages (see .github/workflows/build.yml).
+
+i18n:
+  default: en
+  locales:
+    - { code: en, label: English }
+    - { code: id, label: Bahasa Indonesia }
+    - { code: zh, label: 中文 }
+
 media:
   - name: images
-    label: Site images
+    label: Photos and logos
     icon: Image01
     input: assets/images
     output: /assets/images
-    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 5MB
     rename: safe
   - name: documents
-    label: Documents
+    label: Flyers (PDF and page pictures)
     icon: File01
     input: assets/docs
     output: /assets/docs
-    categories: [document]
+    extensions: [pdf, jpg, jpeg, png, webp]
     rename: safe
   - name: videos
     label: Videos
     icon: Video01
     input: assets/videos
     output: /assets/videos
-    categories: [video]
+    extensions: [mp4, jpg, jpeg, png, webp]
     rename: safe
 
 content:
-  - name: english-sites
-    label: English sites
+  - name: sites
+    label: Sites
+    icon: Location01
     type: collection
-    path: content/en/sites
+    path: content/sites
+    format: json
+    filename: '{primary}.json'
+    subfolders: false
+    operations: false   # the six sites can be edited, but not added, renamed or deleted here
+    i18n:
+      scheme: fields
     view:
-      fields: [title, summary]
-      default: { sort: title, order: asc }
+      primary: name
+      fields: [name, website, approved]
     fields:
-      - name: title
+      # ---------- Text ----------
+      - name: name
         label: Site name
         type: string
-        required: true
-      - name: summary
-        label: Short summary
-        type: text
-        required: true
-      - name: body
-        label: Description and steps
-        type: rich-text
-
-  - name: indonesian-sites
-    label: Situs Bahasa Indonesia
-    type: collection
-    path: content/id/sites
-    view:
-      fields: [title, summary]
-      default: { sort: title, order: asc }
-    fields:
-      - name: title
-        label: Nama tempat
+        localized: true
+        description: Leave Indonesian or Mandarin blank to use the English name.
+      - name: menuName
+        label: Short name for the menu
         type: string
-        required: true
+        localized: true
       - name: summary
-        label: Ringkasan
+        label: Summary
         type: text
-        required: true
-      - name: body
-        label: Deskripsi dan langkah
-        type: rich-text
+        localized: true
+        description: One sentence. Shown on the home page card, the map pop-up, the top of the page and in Google results.
+      - name: description
+        label: About text
+        type: text
+        localized: true
+        description: Leave an empty line between paragraphs.
 
-  - name: chinese-sites
-    label: 中文景点
-    type: collection
-    path: content/zh/sites
-    view:
-      fields: [title, summary]
-      default: { sort: title, order: asc }
-    fields:
-      - name: title
-        label: 景点名称
+      # ---------- Photos ----------
+      - name: photos
+        label: Photos
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: 'Photo {index}' }
+        description: The first photo is the cover, shown on the home page card. Drag to change the order.
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            options: { media: images }
+          - name: alt
+            label: What the photo shows
+            type: text
+            localized: true
+            description: Read out to blind visitors and used by Google.
+          - name: focus
+            label: Which part to keep when the photo is cropped (0 = top, 50 = middle, 100 = bottom)
+            type: number
+            options: { min: 0, max: 100 }
+          - name: whole
+            label: Show the whole photo, without cropping
+            type: boolean
+      - name: logo
+        label: Logo
+        type: object
+        description: Shown beside the page title. Leave blank for no logo.
+        fields:
+          - name: image
+            label: Logo picture
+            type: image
+            options: { media: images }
+          - name: alt
+            label: What the logo shows
+            type: string
+            localized: true
+
+      # ---------- Contact ----------
+      - name: contacts
+        label: Phone, WhatsApp, Instagram, email
+        type: object
+        list:
+          collapsible: { collapsed: false, summary: '{type}: {value}' }
+        description: The links are made for you.
+        fields:
+          - name: type
+            label: Type
+            type: select
+            required: true
+            options:
+              values:
+                - { value: phone, label: Phone }
+                - { value: whatsapp, label: WhatsApp }
+                - { value: instagram, label: Instagram }
+                - { value: email, label: Email }
+                - { value: facebook, label: Facebook }
+                - { value: other, label: Other link }
+          - name: value
+            label: Number, @name, email address or link
+            type: string
+            required: true
+            description: 'Examples: +62 812-3456-7890, @kopisangitbintan, name@gmail.com'
+            pattern:
+              regex: '^(\+?[0-9 ()./-]{8,24}|@?[A-Za-z0-9_.-]+|[^@\s]+@[^@\s]+\.[^@\s]+|https://\S+)$'
+              message: Enter only a phone number, an @name, an email address or a link starting with https://
+          - name: person
+            label: Contact person (optional)
+            type: string
+            description: For example Pak Iwan
+      - name: website
+        label: Website
         type: string
-        required: true
-      - name: summary
-        label: 简介
+        pattern:
+          regex: '^$|^https://\S+$'
+          message: Paste the full link, starting with https://
+
+      # ---------- Map and directions ----------
+      - name: map
+        label: Map
+        type: object
+        fields:
+          - name: link
+            label: Google Maps link
+            type: string
+            description: In Google Maps choose Share, then Copy link. Used by the directions button.
+            pattern:
+              regex: '^$|^https://\S+$'
+              message: Paste the full link, starting with https://
+          - name: coordinates
+            label: Map coordinates
+            type: string
+            description: 'In Google Maps on a computer, right-click the place and click the two numbers to copy them. Example: 1.1192064, 104.4661932'
+            pattern:
+              regex: '^$|^\(?\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*\)?$'
+              message: 'Use two numbers with a comma between them, like 1.1192064, 104.4661932'
+          - name: pinX
+            label: 'Pin on our drawn map: left to right (0 to 1390)'
+            type: number
+            description: If the place moves, clear both pin boxes and the pin is placed from the coordinates.
+            options: { min: 0, max: 1390 }
+          - name: pinY
+            label: 'Pin on our drawn map: top to bottom (0 to 1354)'
+            type: number
+            options: { min: 0, max: 1354 }
+      - name: address
+        label: Address
         type: text
-        required: true
-      - name: body
-        label: 描述和步骤
-        type: rich-text
+        localized: true
+      - name: accessNote
+        label: How to get there (note)
+        type: text
+        localized: true
+      - name: accessVia
+        label: Visitors set off from
+        type: select
+        description: Adds a button to that site's page.
+        options:
+          values:
+            - { value: gudem-bee-farm, label: Gudem Bee Farm }
+            - { value: kopi-sangit-bawah-langit, label: Kopi Sangit Bawah Langit }
+            - { value: rumah-batik-bintan, label: Rumah Batik Bintan }
+            - { value: pengudang-mangrove-tours, label: Pengudang Mangrove Tours }
+            - { value: dcamils-bamboo, label: D'Camils Bamboo }
+            - { value: madun-castle, label: Madun Castle }
+      - name: video
+        label: Directions video
+        type: object
+        fields:
+          - name: file
+            label: Video (MP4)
+            type: file
+            options: { media: videos, extensions: [mp4] }
+          - name: poster
+            label: Picture shown before it plays
+            type: image
+            options: { media: videos }
+          - name: caption
+            label: Caption
+            type: string
+            localized: true
+
+      # ---------- Opening hours ----------
+      - name: hours
+        label: Opening hours
+        type: object
+        fields:
+          - name: text
+            label: Hours
+            type: string
+            localized: true
+            description: Leave blank to show no opening hours.
+          - name: source
+            label: Where the hours come from
+            type: string
+            localized: true
+
+      # ---------- Steps ----------
+      - name: steps
+        label: Workshop steps
+        type: object
+        fields:
+          - name: title
+            label: Heading above the steps
+            type: string
+            localized: true
+          - name: items
+            label: Steps
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: 'Step {index}' }
+            fields:
+              - name: heading
+                label: Step name
+                type: string
+                localized: true
+              - name: text
+                label: What visitors do
+                type: text
+                localized: true
+          - name: video
+            label: How-to video (MP4)
+            type: file
+            options: { media: videos, extensions: [mp4] }
+          - name: poster
+            label: Picture shown before it plays
+            type: image
+            options: { media: videos }
+          - name: label
+            label: What the video shows
+            type: string
+            localized: true
+
+      # ---------- Flyer ----------
+      - name: flyer
+        label: Flyer
+        type: object
+        description: Each language can have its own flyer. Blank ones use the English flyer.
+        fields:
+          - name: title
+            label: Flyer title
+            type: string
+            localized: true
+          - name: file
+            label: Flyer (PDF)
+            type: file
+            localized: true
+            options: { media: documents, extensions: [pdf] }
+          - name: pages
+            label: Pictures of each page
+            type: image
+            localized: true
+            options: { media: documents, multiple: true, extensions: [jpg, jpeg, png, webp] }
+
+      - name: approved
+        label: Approved (turn off to show a "draft" note on the page)
+        type: boolean
+
+  - name: home
+    label: Home page
+    icon: Home01
+    type: file
+    path: content/home.json
+    format: json
+    operations: false
+    i18n:
+      scheme: fields
+    fields:
+      - name: headline
+        label: Headline
+        type: string
+        localized: true
+      - name: tagline
+        label: Small line above the headline
+        type: string
+        localized: true
+      - name: intro
+        label: Text under the headline
+        type: text
+        localized: true
+      - name: heroPhoto
+        label: Big photo at the top
+        type: object
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            options: { media: images }
+          - name: alt
+            label: What the photo shows
+            type: text
+            localized: true
+      - name: mapTitle
+        label: Map heading
+        type: string
+        localized: true
+      - name: mapText
+        label: Map text
+        type: text
+        localized: true
+      - name: sitesTitle
+        label: Heading above the site cards
+        type: string
+        localized: true
+      - name: sitesIntro
+        label: Text above the site cards
+        type: string
+        localized: true
+      - name: badgeName
+        label: Name in the round badge
+        type: text
+        localized: true
+      - name: badgeLogo
+        label: Logo in the round badge
+        type: object
+        fields:
+          - name: image
+            label: Logo picture
+            type: image
+            options: { media: images }
+      - name: badgeLink
+        label: Instagram link of the round badge
+        type: string
+        pattern:
+          regex: '^$|^https://\S+$'
+          message: Paste the full link, starting with https://
 
 actions:
   - name: build

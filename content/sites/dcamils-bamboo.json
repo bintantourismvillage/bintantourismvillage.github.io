@@ -1,0 +1,202 @@
+{
+  "name": {
+    "en": "D'Camils Bamboo",
+    "id": "",
+    "zh": ""
+  },
+  "menuName": {
+    "en": "D'Camils Bamboo",
+    "id": "",
+    "zh": ""
+  },
+  "summary": {
+    "en": "Make your own bamboo straw in a hands-on workshop.",
+    "id": "Buat sedotan bambu anda sendiri dalam workshop praktik langsung.",
+    "zh": "在工作坊里，亲手制作一根竹吸管。"
+  },
+  "description": {
+    "en": "At D’Camils Bamboo, you can make your own reusable bamboo straw in a hands-on workshop.\n\nIt is usually visited with a guide from Pengudang Mangrove, on a trip that continues to Madun Castle.",
+    "id": "Di D’Camils Bamboo, anda bisa membuat sedotan bambu yang dapat dipakai ulang dalam workshop praktik langsung.\n\nTempat ini biasanya dikunjungi bersama pemandu dari Pengudang Mangrove, dalam perjalanan yang berlanjut ke Madun Castle.",
+    "zh": "在 D’Camils Bamboo，你可以参加动手工作坊，亲手制作一根可重复使用的竹吸管。\n\n游客通常由 Pengudang Mangrove 的导游带领前来，行程之后会继续前往 Madun Castle。"
+  },
+  "photos": [
+    {
+      "image": "/assets/images/dcamils-bamboo/cover.jpg",
+      "alt": {
+        "en": "A driftwood sign reading “d’Camils bamboo”, written in rope, above shelves of bamboo crafts",
+        "id": "Papan kayu apung bertuliskan “d’Camils bamboo” dari tali, di atas rak berisi kerajinan bambu",
+        "zh": "用绳子拼出“d’Camils bamboo”字样的漂流木招牌，下方是摆满竹制工艺品的架子"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/dcamils-bamboo/straws-jar.jpg",
+      "alt": {
+        "en": "A jar full of finished bamboo straws on a table",
+        "id": "Toples penuh sedotan bambu jadi di atas meja",
+        "zh": "桌上装满竹吸管成品的罐子"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/dcamils-bamboo/bamboo-clump.jpg",
+      "alt": {
+        "en": "A clump of thin bamboo growing outdoors, the kind used to make the straws",
+        "id": "Serumpun bambu kecil tumbuh di luar ruangan, jenis yang dipakai untuk membuat sedotan",
+        "zh": "户外生长的一丛细竹，正是用来做吸管的竹子"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/dcamils-bamboo/bamboo-poles.jpg",
+      "alt": {
+        "en": "Long bamboo poles laid across a workbench, ready to be cut",
+        "id": "Batang-batang bambu panjang diletakkan di atas meja kerja, siap dipotong",
+        "zh": "横放在工作台上、等待切割的长竹竿"
+      },
+      "focus": null,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/dcamils-bamboo/tools.jpg",
+      "alt": {
+        "en": "Someone using a power tool on bamboo, next to a pile of cut bamboo straws on a wooden table",
+        "id": "Seseorang memakai alat listrik pada bambu, di samping tumpukan sedotan bambu yang sudah dipotong di atas meja kayu",
+        "zh": "有人用电动工具加工竹子，旁边的木桌上堆着切好的竹吸管"
+      },
+      "focus": 90,
+      "whole": false
+    },
+    {
+      "image": "/assets/images/dcamils-bamboo/workbench.jpg",
+      "alt": {
+        "en": "The workshop bench with a drill, sandpaper and freshly cut bamboo straws",
+        "id": "Meja kerja bengkel dengan bor, amplas dan sedotan bambu yang baru dipotong",
+        "zh": "工作台上放着电钻、砂纸和刚切好的竹吸管"
+      },
+      "focus": 68,
+      "whole": false
+    }
+  ],
+  "contacts": [
+    {
+      "type": "phone",
+      "person": "Pak Iwan",
+      "value": "+62 813-7263-6070"
+    },
+    {
+      "type": "instagram",
+      "person": "Pak Iwan",
+      "value": "@iwanwinarto_"
+    },
+    {
+      "type": "email",
+      "person": "",
+      "value": "iwanpengudangbintanmangrove@gmail.com"
+    }
+  ],
+  "website": "",
+  "map": {
+    "link": "",
+    "coordinates": "",
+    "pinX": 786,
+    "pinY": 195
+  },
+  "address": {
+    "en": "",
+    "id": "",
+    "zh": ""
+  },
+  "hours": {
+    "text": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    },
+    "source": {
+      "en": "",
+      "id": "",
+      "zh": ""
+    }
+  },
+  "accessNote": {
+    "en": "There is no map location for D’Camils Bamboo yet. Visitors usually go with Pak Iwan, a guide from Pengudang Mangrove, on a trip that goes from Pengudang Mangrove to D’Camils Bamboo and then on to Madun Castle. Contact Pengudang Mangrove to arrange it.",
+    "id": "D’Camils Bamboo belum memiliki lokasi di peta. Pengunjung biasanya datang bersama Pak Iwan, pemandu dari Pengudang Mangrove, dalam perjalanan dari Pengudang Mangrove ke D’Camils Bamboo lalu dilanjutkan ke Madun Castle. Hubungi Pengudang Mangrove untuk mengaturnya.",
+    "zh": "D’Camils Bamboo 暂时还没有地图定位。游客通常跟随 Pengudang Mangrove 的导游 Pak Iwan 前往，行程从 Pengudang Mangrove 出发，先到 D’Camils Bamboo，再前往 Madun Castle。请联系 Pengudang Mangrove 安排行程。"
+  },
+  "accessVia": "pengudang-mangrove-tours",
+  "steps": {
+    "title": {
+      "en": "Make a bamboo straw in four steps",
+      "id": "Membuat sedotan bambu dalam empat langkah",
+      "zh": "四步做一根竹吸管"
+    },
+    "items": [
+      {
+        "heading": {
+          "en": "Cut",
+          "id": "Potong",
+          "zh": "切割"
+        },
+        "text": {
+          "en": "Cut the bamboo to length. Watch how it’s done in the video below.",
+          "id": "Potong bambu sesuai panjang yang diinginkan. Lihat caranya di video di bawah.",
+          "zh": "把竹子切成合适的长度。具体做法请看下方视频。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Clean",
+          "id": "Bersihkan",
+          "zh": "清理"
+        },
+        "text": {
+          "en": "Clean out the inside of the bamboo.",
+          "id": "Bersihkan bagian dalam bambu.",
+          "zh": "用沙子清理竹子外部。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Smooth",
+          "id": "Haluskan",
+          "zh": "打磨"
+        },
+        "text": {
+          "en": "Smooth the inside and the outside.",
+          "id": "Haluskan bagian dalam dan luarnya.",
+          "zh": "把竹子内外打磨光滑。"
+        }
+      },
+      {
+        "heading": {
+          "en": "Wash & dry",
+          "id": "Cuci & keringkan",
+          "zh": "清洗晾干"
+        },
+        "text": {
+          "en": "Wash it with clean water and leave it to dry.",
+          "id": "Cuci dengan air bersih, lalu biarkan sampai kering.",
+          "zh": "用清水洗净，然后晾干。"
+        }
+      }
+    ],
+    "video": "/assets/videos/dcamils-bamboo-cutting.mp4",
+    "poster": "/assets/videos/dcamils-bamboo-cutting.jpg",
+    "label": {
+      "en": "Video of step 1, cutting the bamboo",
+      "id": "Video langkah 1, memotong bambu",
+      "zh": "第 1 步视频：切割竹子"
+    }
+  },
+  "approved": true,
+  "order": 5,
+  "art": {
+    "colour": "#dff0d3",
+    "icon": "bamboo",
+    "tag": "Nature"
+  }
+}

@@ -14,16 +14,17 @@ Open `admin/index.html` to use the owner dashboard. It provides a searchable sit
 
 ## Pages CMS
 
-The repository also includes [`.pages.yml`](.pages.yml), which configures Pages CMS to edit the Markdown content in `content/en/sites/`, `content/id/sites/` and `content/zh/sites/`, plus the site media folders. Pages CMS saves edits as GitHub commits; the GitHub Actions workflow then rebuilds the generated pages.
+Open the site in [Pages CMS](https://app.pagescms.org) to change each site's text, photos, logo, contacts, website, map, opening hours, steps, videos and flyer in all three languages, and the home page headline, photo and text. [`.pages.yml`](.pages.yml) sets up the form, and the content is saved in `content/` (see [`content/README.md`](content/README.md)). Every save is a GitHub commit; the GitHub Actions workflow then rebuilds the pages.
 
 ## Folder layout
 
 ```
 index.html              Home page: map + all site cards
 sites/<slug>.html       One page per site (generated, see below)
-content/<language>/      Markdown content for each site's summary, description and steps
+content/sites/<slug>.json  THE SITE DATA in all three languages (edited in Pages CMS)
+content/home.json       Home page headline, photo and text
 css/style.css           All styling (colours, layout, mobile rules)
-js/sites-data.js        Structured data: locations, photos, contacts, links and status
+js/sites-data.js        Generated from content/sites/ for the home page map (don't edit)
 js/shared.js            Map and illustration drawing, used by the pages and the build
 js/home.js              Home page map pins and pop-ups
 js/site.js              Photo gallery buttons on site pages
@@ -42,21 +43,14 @@ assets/videos/          Route videos (e.g. how to reach D'Camils Bamboo from Pen
 
 ## Adding or changing a site
 
-1. Edit the relevant Markdown file in `content/en/sites/`, `content/id/sites/` or `content/zh/sites/` for summaries, descriptions and workshop steps.
-2. Edit `js/sites-data.js` for locations, photos, contacts, links, opening hours and approval status.
-3. Run the build (needs [Node.js](https://nodejs.org) 18 or newer):
+1. Change the site in Pages CMS, or edit `content/sites/<slug>.json` and `content/home.json` directly.
+2. GitHub runs the build after every push. To run it yourself you need [Node.js](https://nodejs.org) 18 or newer: `node tools/build.js` (or `npm run build`).
+3. The build checks every record first: required fields, a location inside Bintan, `https://` links, `tel:`/`mailto:` contacts, photo files and alt text. If anything is wrong it lists the problems and writes nothing. If all is well it rewrites the site pages and home page in all three languages.
+4. To add a site, copy a file in `content/sites/` to a new name (that name becomes the page address), edit it, and commit the new pages the build creates.
 
-   ```
-   node tools/build.js
-   ```
-   or `npm run build`.
+Don't edit `sites/*.html`, the `id/` and `zh/` folders, `js/sites-data.js`, or the cards in `index.html` by hand: the next build replaces them.
 
-4. The build checks every record first: required fields, a location inside Bintan, `https://` links, `tel:`/`mailto:` contacts, photo files and alt text. It reads the Markdown content and renders it into the generated pages. If anything is wrong it lists the problems and writes nothing. If all is well it rewrites `sites/*.html` and the cards in `index.html`.
-5. Upload the whole folder to your web host.
-
-Don't edit `sites/*.html`, or the cards and round site buttons in `index.html`, by hand: the next build replaces them.
-
-To remove a site, delete its record, run the build, then delete its old file in `sites/`. The build reminds you.
+To remove a site, delete its file in `content/sites/`, run the build, then delete its old file in `sites/`. The build reminds you.
 
 ## What still needs supplying before launch
 
@@ -86,7 +80,7 @@ Per the PRD, opening hours and prices are normally **not** stored on this site. 
 - **Directions, website, contact (S2–S4, S6, S7):** directions open Google Maps at the site's coordinates; the website button only shows when there is one; contact links use `tel:`, `mailto:` or `https://`; a note sends visitors to the site for hours, prices and bookings.
 - **Accessibility:** keyboard-usable pins, a skip link, visible focus outlines, alt text for photos, and reduced-motion support.
 - **Mobile:** layouts stack on narrow screens; buttons are at least 48 px tall.
-- **Top picture:** `assets/images/hero.jpg`. To change it, save a new photo in `assets/images/` and update the `src` and `alt` of the hero image in `index.html`.
+- **Top picture:** `assets/images/hero.jpg`. Change it in Pages CMS under Home page.
 - **Header and footer:** edit them in `index.html`; the build copies them onto every site page.
 - **Navigation bar:** Home plus a Sites dropdown containing every site, built from the data (it uses `navName` if set). On smaller screens it folds into a Menu button.
 
@@ -99,11 +93,10 @@ Still to decide: map provider (the current map is an illustration, not a street 
 
 Every page has a language button (EN / ID / 中文) at the right of the menu bar.
 
-- English is the main version: `index.html`, `sites/` and `content/en/`.
-- The Indonesian and Mandarin text lives in `content/id/` and `content/zh/`; `node tools/build.js` renders it into `id/` and `zh/`. Don't edit generated language pages by hand.
-- The translated words live in `js/lang/id.js` and `js/lang/zh.js`:
+- English is the main version: `index.html` and `sites/`. The build writes the same pages to `id/` and `zh/`.
+- Site text and home page text are in `content/`, once per language. A blank translation shows the English.
+- Labels, buttons and the small remaining home page lines are in `js/lang/id.js` and `js/lang/zh.js`:
   - `ui` holds the labels and buttons.
   - `home` holds [English, translation] pairs for `index.html`. The build stops if an English line no longer matches the home page.
-  - `sites` holds each site's translated summary, description, steps, hours, captions and photo descriptions.
 - Photos, videos, contacts, links and map pins are shared across all three languages.
 - The Indonesian text comes from the Desa Wisata Bintan version. The Mandarin text was translated for this site. Have a native speaker check it before launch.
