@@ -1,6 +1,7 @@
-# Pengudang Mangrove Tours
-
-> Desa ekowisata dimana anda dapat menjelajahi hutan mangrove, berkayak dan menanam mangrove.
+---
+title: "Pengudang Mangrove Tours"
+summary: "Desa ekowisata dimana anda dapat menjelajahi hutan mangrove, berkayak dan menanam mangrove."
+---
 
 ## About
 

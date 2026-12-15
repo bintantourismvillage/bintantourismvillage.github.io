@@ -1,6 +1,7 @@
-# Gudem Bee Farm
-
-> Peternakan lebah kelulut dan taman edukasi yang dikelola warga di Kampung Pasiran, terkenal dengan madu multiflora yang segar dan asam.
+---
+title: "Gudem Bee Farm"
+summary: "Peternakan lebah kelulut dan taman edukasi yang dikelola warga di Kampung Pasiran, terkenal dengan madu multiflora yang segar dan asam."
+---
 
 ## About
 

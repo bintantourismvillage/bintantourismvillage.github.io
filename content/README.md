@@ -6,12 +6,13 @@ These Markdown files contain the visitor-facing prose for each site. The folder 
 - `content/id/sites/` — Bahasa Indonesia
 - `content/zh/sites/` — Simplified Chinese
 
-Each file uses this small structure:
+Each file uses this small structure. The front matter is what Pages CMS presents as form fields; the body is a rich-text Markdown field.
 
 ```md
-# Site name
-
-> One-sentence summary for the card and page header.
+---
+title: "Site name"
+summary: "One-sentence summary for the card and page header."
+---
 
 ## About
 

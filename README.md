@@ -12,6 +12,10 @@ Double-click `index.html`. No server or install is needed to view it.
 
 Open `admin/index.html` to use the owner dashboard. It provides a searchable site list, English/Indonesian/Mandarin editing tabs, fields for location, links, contacts and photos, approval status, and a public-page preview. Drafts are saved in the current browser; use **Export update package** to download the changes for publishing. Direct publishing requires connecting the dashboard to a CMS or backend.
 
+## Pages CMS
+
+The repository also includes [`.pages.yml`](.pages.yml), which configures Pages CMS to edit the Markdown content in `content/en/sites/`, `content/id/sites/` and `content/zh/sites/`, plus the site media folders. Pages CMS saves edits as GitHub commits; the GitHub Actions workflow then rebuilds the generated pages.
+
 ## Folder layout
 
 ```

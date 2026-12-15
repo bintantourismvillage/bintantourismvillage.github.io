@@ -1,6 +1,7 @@
-# Gudem Bee Farm
-
-> A community-run stingless bee farm and education park in Kampung Pasiran, known for its tangy multiflora honey.
+---
+title: "Gudem Bee Farm"
+summary: "A community-run stingless bee farm and education park in Kampung Pasiran, known for its tangy multiflora honey."
+---
 
 ## About
 

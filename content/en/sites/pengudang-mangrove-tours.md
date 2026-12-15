@@ -1,6 +1,7 @@
-# Pengudang Mangrove Tours
-
-> An eco-tourism village where you can tour the mangroves, go kayaking and plant a mangrove.
+---
+title: "Pengudang Mangrove Tours"
+summary: "An eco-tourism village where you can tour the mangroves, go kayaking and plant a mangrove."
+---
 
 ## About
 

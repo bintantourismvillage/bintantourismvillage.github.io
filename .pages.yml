@@ -1,0 +1,92 @@
+media:
+  - name: images
+    label: Site images
+    icon: Image01
+    input: assets/images
+    output: /assets/images
+    categories: [image]
+    rename: safe
+  - name: documents
+    label: Documents
+    icon: File01
+    input: assets/docs
+    output: /assets/docs
+    categories: [document]
+    rename: safe
+  - name: videos
+    label: Videos
+    icon: Video01
+    input: assets/videos
+    output: /assets/videos
+    categories: [video]
+    rename: safe
+
+content:
+  - name: english-sites
+    label: English sites
+    type: collection
+    path: content/en/sites
+    view:
+      fields: [title, summary]
+      default: { sort: title, order: asc }
+    fields:
+      - name: title
+        label: Site name
+        type: string
+        required: true
+      - name: summary
+        label: Short summary
+        type: text
+        required: true
+      - name: body
+        label: Description and steps
+        type: rich-text
+
+  - name: indonesian-sites
+    label: Situs Bahasa Indonesia
+    type: collection
+    path: content/id/sites
+    view:
+      fields: [title, summary]
+      default: { sort: title, order: asc }
+    fields:
+      - name: title
+        label: Nama tempat
+        type: string
+        required: true
+      - name: summary
+        label: Ringkasan
+        type: text
+        required: true
+      - name: body
+        label: Deskripsi dan langkah
+        type: rich-text
+
+  - name: chinese-sites
+    label: 中文景点
+    type: collection
+    path: content/zh/sites
+    view:
+      fields: [title, summary]
+      default: { sort: title, order: asc }
+    fields:
+      - name: title
+        label: 景点名称
+        type: string
+        required: true
+      - name: summary
+        label: 简介
+        type: text
+        required: true
+      - name: body
+        label: 描述和步骤
+        type: rich-text
+
+actions:
+  - name: build
+    label: Build website
+    workflow: build.yml
+
+settings:
+  content:
+    merge: true

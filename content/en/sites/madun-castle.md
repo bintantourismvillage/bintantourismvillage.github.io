@@ -1,6 +1,7 @@
-# Madun Castle
-
-> A castle built over 20 years from rubbish Pak Madun collected on the beach.
+---
+title: "Madun Castle"
+summary: "A castle built over 20 years from rubbish Pak Madun collected on the beach."
+---
 
 ## About
 

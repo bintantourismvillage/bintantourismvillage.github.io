@@ -1,6 +1,7 @@
-# D'Camils Bamboo
-
-> Make your own bamboo straw in a hands-on workshop.
+---
+title: "D'Camils Bamboo"
+summary: "Make your own bamboo straw in a hands-on workshop."
+---
 
 ## About
 

@@ -1,6 +1,7 @@
-# D'Camils Bamboo
-
-> 在动手工作坊里，亲手制作一根竹吸管。
+---
+title: "D'Camils Bamboo"
+summary: "在动手工作坊里，亲手制作一根竹吸管。"
+---
 
 ## About
 

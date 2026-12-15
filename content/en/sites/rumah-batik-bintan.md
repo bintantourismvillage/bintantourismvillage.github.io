@@ -1,6 +1,7 @@
-# Rumah Batik Bintan
-
-> Make your own batik in a two-hour workshop with local artisans in Ekang Anculai.
+---
+title: "Rumah Batik Bintan"
+summary: "Make your own batik in a two-hour workshop with local artisans in Ekang Anculai."
+---
 
 ## About
 

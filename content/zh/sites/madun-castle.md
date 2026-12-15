@@ -1,6 +1,7 @@
-# Madun Castle
-
-> Pak Madun 花了 20 年，用在海滩上捡来的垃圾建成的城堡。
+---
+title: "Madun Castle"
+summary: "Pak Madun 花了 20 年，用在海滩上捡来的垃圾建成的城堡。"
+---
 
 ## About
 

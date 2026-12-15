@@ -1,6 +1,7 @@
-# Kopi Sangit Bawah Langit
-
-> Kebun kopi lokal tempat anda bisa melihat cara kopi ditanam dan disangrai, mencicipi kopi murni Bintan, dan mencoba memanah atau naik ATV.
+---
+title: "Kopi Sangit Bawah Langit"
+summary: "Kebun kopi lokal tempat anda bisa melihat cara kopi ditanam dan disangrai, mencicipi kopi murni Bintan, dan mencoba memanah atau naik ATV."
+---
 
 ## About
 

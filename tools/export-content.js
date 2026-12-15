@@ -14,7 +14,8 @@ const write = (lang, site) => {
   const summary = source.summary || site.summary;
   const description = source.description || site.description;
   const steps = source.steps || site.steps;
-  const body = [`# ${name}`, '', `> ${text(summary)}`, '', '## About', ''];
+  const yaml = value => JSON.stringify(text(value));
+  const body = ['---', `title: ${yaml(name)}`, `summary: ${yaml(summary)}`, '---', '', '## About', ''];
   description.forEach(paragraph => body.push(text(paragraph), ''));
   if (steps && steps.items && steps.items.length) {
     body.push('## Steps', '');

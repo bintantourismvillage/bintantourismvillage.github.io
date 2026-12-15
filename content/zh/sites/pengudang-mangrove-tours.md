@@ -1,6 +1,7 @@
-# Pengudang Mangrove Tours
-
-> 生态旅游村：乘船游览红树林、划皮划艇，还能亲手种下一棵红树。
+---
+title: "Pengudang Mangrove Tours"
+summary: "生态旅游村：乘船游览红树林、划皮划艇，还能亲手种下一棵红树。"
+---
 
 ## About
 

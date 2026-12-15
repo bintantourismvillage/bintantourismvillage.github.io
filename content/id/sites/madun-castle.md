@@ -1,6 +1,7 @@
-# Madun Castle
-
-> Istana yang dibangun selama 20 tahun dari sampah yang dikumpulkan Pak Madun di pantai.
+---
+title: "Madun Castle"
+summary: "Istana yang dibangun selama 20 tahun dari sampah yang dikumpulkan Pak Madun di pantai."
+---
 
 ## About
 

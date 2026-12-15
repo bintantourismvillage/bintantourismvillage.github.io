@@ -1,6 +1,7 @@
-# Rumah Batik Bintan
-
-> 在 Ekang Anculai 村，跟着当地工匠用两小时亲手制作自己的蜡染作品。
+---
+title: "Rumah Batik Bintan"
+summary: "在 Ekang Anculai 村，跟着当地工匠用两小时亲手制作自己的蜡染作品。"
+---
 
 ## About
 
