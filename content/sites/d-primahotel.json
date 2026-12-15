@@ -1,0 +1,77 @@
+{
+  "summary": {
+    "en": "A wonderful place to rest while you explore the wonders of Bintan"
+  },
+  "description": {
+    "en": "d’primahotel Lagoi Bintan invites you to unwind in the tropical paradise of Bintan Island. Nestled in the scenic Lagoi area, the hotel offers a peaceful retreat just minutes from white-sand beaches, crystal-clear waters, and top island attractions. Perfect for weekend getaways or relaxed business trips, each room features cozy bedding, free high-speed Wi-Fi, a flat-screen TV, and a refreshing rain shower. Enjoy the serene atmosphere, explore nearby nature spots, or simply soak up the sun. Whether you're here to relax or explore, d’primahotel Lagoi Bintan delivers comfort, value, and island charm in one unforgettable stay. Escape the ordinary—stay where the island spirit lives."
+  },
+  "photos": [
+    {
+      "alt": {
+        "en": "sign"
+      },
+      "whole": false,
+      "image": "/assets/images/images.jpeg",
+      "focus": 50
+    },
+    {
+      "alt": {
+        "en": "bed"
+      },
+      "whole": false,
+      "image": "/assets/images/images-3.jpeg",
+      "focus": 0
+    },
+    {
+      "alt": {
+        "en": "bed"
+      },
+      "whole": false,
+      "image": "/assets/images/images-4.jpeg",
+      "focus": 50
+    }
+  ],
+  "logo": {
+    "alt": {
+      "en": "desawisata"
+    },
+    "image": "/assets/images/deswita-logo-gmail-2048.png"
+  },
+  "contacts": [
+    {
+      "type": "phone",
+      "value": "+62 813-7276-6903"
+    },
+    {
+      "type": "instagram",
+      "value": "@dprimahotel"
+    }
+  ],
+  "map": {
+    "link": "https://maps.app.goo.gl/xCFTS4GuPDHTMZuF7"
+  },
+  "address": {
+    "en": "Jl. Kota Kapur, Sebong Lagoi, Kec. Tlk. Sebong, Kabupaten Bintan, Kepulauan Riau 29152, Indonesia"
+  },
+  "accessNote": {},
+  "video": {
+    "caption": {}
+  },
+  "hours": {
+    "text": {},
+    "source": {}
+  },
+  "steps": {
+    "title": {},
+    "items": [],
+    "label": {}
+  },
+  "flyer": {
+    "title": {},
+    "file": {},
+    "pages": {}
+  },
+  "approved": true,
+  "name": "D'Primahotel",
+  "website": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://dprimahotel.com/dprimahotel-lagoi-bintan/&ved=2ahUKEwjxxMTI39WYAxUnxzgGHfEvHiUQFnoECA8QAQ&usg=AOvVaw2vl5Et776BfDWvcng5kor1"
+}
