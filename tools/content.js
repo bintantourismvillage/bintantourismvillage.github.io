@@ -19,17 +19,34 @@ const splitParagraphs = lines => {
   return paragraphs;
 };
 
+/* Read "key: value" front matter. Pages CMS wraps long values over several
+ * indented lines (often after ">-"), so those lines are joined back together. */
+function parseFrontMatter(text) {
+  const entries = [];
+  text.split(/\r?\n/).forEach(line => {
+    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (match) entries.push({ key: match[1], first: match[2].trim(), more: [] });
+    else if (entries.length && (/^\s/.test(line) || !line)) entries[entries.length - 1].more.push(line.trim());
+  });
+  const values = {};
+  entries.forEach(({ key, first, more }) => {
+    const isBlock = /^[>|][+-]?\d?[+-]?$/.test(first);
+    let value = (isBlock ? more : [first, ...more]).filter(Boolean).join(' ');
+    if (!isBlock) {
+      try { value = JSON.parse(value); } catch (error) {
+        value = /^'.*'$/.test(value) ? value.slice(1, -1).replace(/''/g, "'") : value.replace(/^['"]|['"]$/g, '');
+      }
+    }
+    values[key] = value;
+  });
+  return values;
+}
+
 function parseMarkdown(file) {
   const source = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
   const frontMatterMatch = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   const frontMatter = {};
-  if (frontMatterMatch) frontMatterMatch[1].split(/\r?\n/).forEach(line => {
-    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (!match) return;
-    let value = match[2].trim();
-    try { value = JSON.parse(value); } catch (error) { value = value.replace(/^['"]|['"]$/g, ''); }
-    frontMatter[match[1]] = value;
-  });
+  if (frontMatterMatch) Object.assign(frontMatter, parseFrontMatter(frontMatterMatch[1]));
   const lines = (frontMatterMatch ? source.slice(frontMatterMatch[0].length) : source).split(/\r?\n/);
   const titleLine = lines.find(line => /^#\s+/.test(line));
   const summaryLine = lines.find(line => /^>\s+/.test(line));
