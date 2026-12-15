@@ -1,10 +1,10 @@
 /*
  * Discover Bintan: site records.
  *
- * This is the ONE place to add, edit or remove a site. The home map, the
- * home page cards and every page in /sites are all built from this list.
- * After editing, run:   node tools/build.js
- * (it checks the data and regenerates the site pages and home cards).
+ * This file holds the structured data for each site: locations, photos,
+ * contacts, links, status and display metadata. The visitor-facing prose is
+ * stored in content/<language>/sites/<slug>.md and rendered by tools/build.js.
+ * After editing either layer, run:   node tools/build.js
  *
  * Fields
  *   slug        Page address: sites/<slug>.html. Lowercase letters, numbers, hyphens. Keep it stable once published.

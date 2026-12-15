@@ -4,20 +4,26 @@
  *
  *   node tools/build.js
  *
- * 1. Checks every record in js/sites-data.js (required fields, location, links).
+ * 1. Reads Markdown prose plus js/sites-data.js structured data, then checks every record.
  *    If anything required is wrong it stops and changes nothing.
  * 2. Rewrites the menu and site cards on index.html so they match the data.
  * 3. Writes one page per site to sites/<slug>.html.
  * 4. Does the same in Bahasa Indonesia (id/) and Mandarin (zh/), using the
  *    translations in js/lang/id.js and js/lang/zh.js.
  *
- * Run it after every change to js/sites-data.js, then upload the whole folder.
+ * Run it after every content or structured-data change, then upload the whole folder.
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SITES = require(path.join(ROOT, 'js/sites-data.js'));
+const { readSiteMarkdown } = require(path.join(__dirname, 'content.js'));
+const RAW_SITES = require(path.join(ROOT, 'js/sites-data.js'));
+const mergeContent = (site, markdown) => {
+  if (!markdown) return site;
+  return Object.assign({}, site, markdown, markdown.steps ? { steps: Object.assign({}, site.steps || {}, markdown.steps) } : {});
+};
+const SITES = RAW_SITES.map(site => mergeContent(site, readSiteMarkdown('en', site.slug)));
 const { esc, hasValidLocation, hasMapSpot, MAP, dirURL, mapSVG, picture, glyph, XY, uiFor, t, localize } = require(path.join(ROOT, 'js/shared.js'));
 
 // ---------- 1. Validate ----------
@@ -76,6 +82,10 @@ const LANGS = [
   { code: 'zh', htmlLang: 'zh-Hans', name: '中文', short: '中文', dir: 'zh/', locale: 'zh_CN', skip: true }
 ];
 LANGS.forEach(L => { L.data = L.code === 'en' ? null : require(path.join(ROOT, 'js/lang', `${L.code}.js`)); });
+LANGS.filter(L => L.data).forEach(L => {
+  L.data.sites ||= {};
+  SITES.forEach(site => { L.data.sites[site.slug] = mergeContent(L.data.sites[site.slug] || {}, readSiteMarkdown(L.code, site.slug)); });
+});
 const BUILT = LANGS.filter(L => !L.skip);   // languages this run writes (all of them still appear in the language switch)
 
 // Missing translations are not errors: English shows instead. List them so they can be filled in.
