@@ -5,16 +5,8 @@
     "icon": "bamboo",
     "tag": "Nature"
   },
-  "name": {
-    "en": "D'Camils Bamboo",
-    "id": "",
-    "zh": ""
-  },
-  "menuName": {
-    "en": "D'Camils Bamboo",
-    "id": "",
-    "zh": ""
-  },
+  "name": "D'Camils Bamboo",
+  "menuName": "D'Camils Bamboo",
   "summary": {
     "en": "Make your own bamboo straw in a hands-on workshop.",
     "id": "Buat sedotan bambu anda sendiri dalam workshop praktik langsung.",
@@ -133,7 +125,7 @@
     "id": "D’Camils Bamboo belum memiliki lokasi di peta. Pengunjung biasanya datang bersama Pak Iwan, pemandu dari Pengudang Mangrove, dalam perjalanan dari Pengudang Mangrove ke D’Camils Bamboo lalu dilanjutkan ke Madun Castle. Hubungi Pengudang Mangrove untuk mengaturnya.",
     "zh": "D’Camils Bamboo 暂时还没有地图定位。游客通常跟随 Pengudang Mangrove 的导游 Pak Iwan 前往，行程从 Pengudang Mangrove 出发，先到 D’Camils Bamboo，再前往 Madun Castle。请联系 Pengudang Mangrove 安排行程。"
   },
-  "accessVia": "pengudang-mangrove-tours",
+  "accessVia": "content/sites/pengudang-mangrove-tours.json",
   "steps": {
     "title": {
       "en": "Make a bamboo straw in four steps",

@@ -1,14 +1,6 @@
 {
-  "name": {
-    "en": "Gudem Bee Farm",
-    "id": "",
-    "zh": ""
-  },
-  "menuName": {
-    "en": "Gudem Bee Farm",
-    "id": "",
-    "zh": ""
-  },
+  "name": "Gudem Bee Farm",
+  "menuName": "Gudem Bee Farm",
   "summary": {
     "en": "A community-run stingless bee farm and education park in Kampung Pasiran, known for its tangy multiflora honey.",
     "id": "Peternakan lebah kelulut dan taman edukasi yang dikelola warga di Kampung Pasiran, terkenal dengan madu multiflora yang segar dan asam.",

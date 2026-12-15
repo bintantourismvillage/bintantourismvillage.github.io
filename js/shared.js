@@ -52,6 +52,7 @@
   const N = '#1d3463';
   const L = `fill="none" stroke="${N}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
   const ICONS = {
+    place: `<path d="M40 156q30-12 60 0t60 0 60 0 60 0" ${L} opacity=".5"/><path d="M160 146c0 0-40-44-40-72a40 40 0 0 1 80 0c0 28-40 72-40 72z" fill="#9bd3e6" stroke="${N}" stroke-width="3" stroke-linejoin="round"/><circle cx="160" cy="74" r="15" fill="#fff" stroke="${N}" stroke-width="3"/>`,
     bee: `<path d="M60 150q50-40 100-10t100-5" ${L} opacity=".5"/><g transform="translate(160 100)"><ellipse rx="44" ry="32" fill="#ffe28a" stroke="${N}" stroke-width="3"/><path d="M-14-30v60M10-31v62" stroke="${N}" stroke-width="3"/><path d="M-22-28c-22-26-48-14-34 4 8 10 24 6 34-4zM18-29c14-30 42-22 32-2-6 12-22 10-32 2z" fill="#fff" stroke="${N}" stroke-width="3"/><circle cx="32" cy="-6" r="3" fill="${N}"/><path d="M-44 0l-10 2" ${L}/></g><path d="M70 60q8-10 16 0M240 70q8-10 16 0" ${L}/><circle cx="250" cy="150" r="10" fill="#f6b9c8" stroke="${N}" stroke-width="3"/><path d="M250 160v18M240 170l10-4 10 4" ${L}/>`,
     bamboo: `<g stroke="${N}" stroke-width="3" stroke-linejoin="round"><rect x="112" y="46" width="20" height="112" rx="8" fill="#cfe8b8"/><rect x="150" y="28" width="20" height="130" rx="8" fill="#bfe0a3"/><rect x="188" y="56" width="20" height="102" rx="8" fill="#cfe8b8"/></g><path d="M112 88h20M112 124h20M150 70h20M150 110h20M188 96h20M188 130h20" ${L}/><path d="M170 46q30-22 48-6-26 12-48 6zM150 62q-30-22-48-6 26 12 48 6z" fill="#e9f5dc" stroke="${N}" stroke-width="3" stroke-linejoin="round"/><path d="M70 158h180" ${L}/><path d="M80 158q-6-20 6-34M240 158q6-18-4-30" ${L} opacity=".6"/>`,
     mangrove: `<path d="M30 148q22-10 44 0t44 0 44 0 44 0 44 0 44 0" ${L}/><path d="M50 172q22-10 44 0t44 0 44 0 44 0 44 0" ${L} opacity=".5"/><path d="M134 148q-8-36 26-62M160 148V86M186 148q8-36-26-62M120 148q10-20 24-30M200 148q-10-20-24-30" ${L}/><path d="M160 30c-44 0-62 34-40 52 10 8 26 6 40 2 14 4 30 6 40-2 22-18 4-52-40-52z" fill="#bfe3c4" stroke="${N}" stroke-width="3"/><path d="M222 128h48l-8 12h-34z" fill="#fff" stroke="${N}" stroke-width="3" stroke-linejoin="round"/><path d="M240 128v-16l12 8" ${L}/>`,
@@ -61,12 +62,13 @@
   };
   const art = (s, v = 0) => {
     const bgs = [s.hue || '#dff1f6', '#dff1f6', '#fbeef0'];
-    return `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Illustration of ${esc(s.name)} (placeholder for an approved photo)"><rect width="320" height="200" fill="${bgs[v]}"/><g fill="none" stroke="#fff" stroke-width="2" opacity=".9">${v === 1 ? '<circle cx="40" cy="40" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="280" cy="40" r="2"/>' : '<path d="M24 36q10-8 20 0t20 0"/><path d="M256 30q10-8 20 0t20 0"/>'}</g><g transform="translate(0 ${v ? 4 : 0})">${ICONS[s.icon] || ICONS.bee}</g></svg>`;
+    return `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Illustration of ${esc(s.name)} (placeholder for an approved photo)"><rect width="320" height="200" fill="${bgs[v]}"/><g fill="none" stroke="#fff" stroke-width="2" opacity=".9">${v === 1 ? '<circle cx="40" cy="40" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="280" cy="40" r="2"/>' : '<path d="M24 36q10-8 20 0t20 0"/><path d="M256 30q10-8 20 0t20 0"/>'}</g><g transform="translate(0 ${v ? 4 : 0})">${ICONS[s.icon] || ICONS.place}</g></svg>`;
   };
 
   // Small white line icons for the round "jump to a site" buttons.
   const W = 'fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
   const GLYPHS = {
+    place: `<path d="M20 34S8 24 8 16a12 12 0 0 1 24 0c0 8-12 18-12 18z" ${W}/><circle cx="20" cy="16" r="4" ${W}/>`,
     bee: `<ellipse cx="20" cy="22" rx="10" ry="7" ${W}/><path d="M17 15v14M23 15v14M14 15c-6-7-12-2-7 2M26 15c6-7 12-2 7 2" ${W}/>`,
     bamboo: `<path d="M14 34V6M26 34V10M14 14h0M10 16h8M10 26h8M22 20h8M22 28h8M26 10q8-6 10 0q-6 4-10 0" ${W}/>`,
     mangrove: `<path d="M20 30V16M20 22l-8 8M20 22l8 8M6 34q4-3 7 0t7 0 7 0 7 0" ${W}/><path d="M10 16c0-8 20-8 20 0-4 4-16 4-20 0z" ${W}/>`,
@@ -74,7 +76,7 @@
     coffee: `<path d="M9 16h18v8a8 8 0 0 1-8 7h-2a8 8 0 0 1-8-7zM27 19a4 4 0 0 1 0 8M14 11q-2-3 1-6M20 11q-2-3 1-6" ${W}/>`,
     batik: `<rect x="7" y="9" width="26" height="22" rx="3" ${W}/><circle cx="14" cy="16" r="3" ${W}/><circle cx="26" cy="16" r="3" ${W}/><circle cx="20" cy="24" r="3" ${W}/>`
   };
-  const glyph = s => `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">${GLYPHS[s.icon] || GLYPHS.bee}</svg>`;
+  const glyph = s => `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">${GLYPHS[s.icon] || GLYPHS.place}</svg>`;
 
   // A real photo if one is supplied, otherwise the cartoon. `prefix` adjusts photo paths
   // (photo src values are written relative to /sites, so the home page passes '' to strip '../').

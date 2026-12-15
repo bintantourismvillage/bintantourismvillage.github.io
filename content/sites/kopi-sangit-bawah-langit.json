@@ -1,14 +1,6 @@
 {
-  "name": {
-    "en": "Kopi Sangit Bawah Langit",
-    "id": "",
-    "zh": ""
-  },
-  "menuName": {
-    "en": "Kopi Sangit",
-    "id": "",
-    "zh": ""
-  },
+  "name": "Kopi Sangit Bawah Langit",
+  "menuName": "Kopi Sangit",
   "summary": {
     "en": "A local coffee plantation where you can see how coffee is grown and roasted, try pure Bintan coffee, and have a go at archery or an ATV ride.",
     "id": "Kebun kopi lokal tempat anda bisa melihat cara kopi ditanam dan disangrai, mencicipi kopi murni Bintan, dan mencoba memanah atau naik ATV.",

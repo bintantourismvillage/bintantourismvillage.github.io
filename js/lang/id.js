@@ -64,10 +64,6 @@
       "Jelajah Bintan: wisata alam, budaya dan masyarakat"
     ],
     [
-      "Find six nature, culture and community tourism sites on Bintan island, Indonesia, on one map, and get in touch with the people who run them.",
-      "Temukan enam tempat wisata alam, budaya dan berbasis masyarakat di Pulau Bintan, Indonesia, dalam satu peta, dan hubungi langsung para pengelolanya."
-    ],
-    [
       "Discover Bintan",
       "Jelajah Bintan"
     ],

@@ -67,10 +67,6 @@
       "探索民丹：自然、文化与社区旅游"
     ],
     [
-      "Find six nature, culture and community tourism sites on Bintan island, Indonesia, on one map, and get in touch with the people who run them.",
-      "在一张地图上找到印度尼西亚民丹岛的六个自然、文化与社区旅游景点，并直接联系当地的经营者。"
-    ],
-    [
       "Discover Bintan",
       "探索民丹"
     ],

@@ -1,14 +1,6 @@
 {
-  "name": {
-    "en": "Rumah Batik Bintan",
-    "id": "",
-    "zh": ""
-  },
-  "menuName": {
-    "en": "Rumah Batik Bintan",
-    "id": "",
-    "zh": ""
-  },
+  "name": "Rumah Batik Bintan",
+  "menuName": "Rumah Batik Bintan",
   "summary": {
     "en": "Make your own batik in a two-hour workshop with local artisans in Ekang Anculai.",
     "id": "Buat batik anda sendiri dalam workshop dua jam bersama perajin lokal di Ekang Anculai.",

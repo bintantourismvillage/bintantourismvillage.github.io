@@ -41,7 +41,8 @@ content:
     format: json
     filename: '{primary}.json'
     subfolders: false
-    operations: false   # the six sites can be edited, but not added, renamed or deleted here
+    create: { label: Add a new location }
+    operations: { rename: false }
     i18n:
       scheme: fields
     view:
@@ -52,22 +53,22 @@ content:
       - name: name
         label: Site name
         type: string
-        localized: true
-        description: Leave Indonesian or Mandarin blank to use the English name.
+        required: true
+        description: The same in every language.
       - name: menuName
         label: Short name for the menu
         type: string
-        localized: true
+        description: Leave blank to use the full name.
       - name: summary
         label: Summary
         type: text
         localized: true
-        description: One sentence. Shown on the home page card, the map pop-up, the top of the page and in Google results.
+        description: 'Needed. One sentence, shown on the home page card, the map pop-up, the top of the page and in Google results. Write it in one language: the empty ones are translated for you.'
       - name: description
         label: About text
         type: text
         localized: true
-        description: Leave an empty line between paragraphs.
+        description: Needed. Leave an empty line between paragraphs. Empty languages are translated for you.
 
       # ---------- Photos ----------
       - name: photos
@@ -154,24 +155,24 @@ content:
           - name: link
             label: Google Maps link
             type: string
-            description: In Google Maps choose Share, then Copy link. Used by the directions button.
+            description: In Google Maps open the place, choose Share, then Copy link. The pin on our map is placed from this link.
             pattern:
               regex: '^$|^https://\S+$'
               message: Paste the full link, starting with https://
           - name: coordinates
-            label: Map coordinates
+            label: Map coordinates (optional)
             type: string
-            description: 'In Google Maps on a computer, right-click the place and click the two numbers to copy them. Example: 1.1192064, 104.4661932'
+            description: 'Leave blank: filled in from the Google Maps link. Only if that does not work: in Google Maps on a computer, right-click the place and click the two numbers to copy them. Example: 1.1192064, 104.4661932'
             pattern:
               regex: '^$|^\(?\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*\)?$'
               message: 'Use two numbers with a comma between them, like 1.1192064, 104.4661932'
           - name: pinX
-            label: 'Pin on our drawn map: left to right (0 to 1390)'
+            label: 'Move the pin by hand: left to right (optional, 0 to 1390)'
             type: number
-            description: If the place moves, clear both pin boxes and the pin is placed from the coordinates.
+            description: Leave both pin boxes blank to place the pin by itself.
             options: { min: 0, max: 1390 }
           - name: pinY
-            label: 'Pin on our drawn map: top to bottom (0 to 1354)'
+            label: 'Move the pin by hand: top to bottom (optional, 0 to 1354)'
             type: number
             options: { min: 0, max: 1354 }
       - name: address
@@ -184,16 +185,9 @@ content:
         localized: true
       - name: accessVia
         label: Visitors set off from
-        type: select
+        type: reference
         description: Adds a button to that site's page.
-        options:
-          values:
-            - { value: gudem-bee-farm, label: Gudem Bee Farm }
-            - { value: kopi-sangit-bawah-langit, label: Kopi Sangit Bawah Langit }
-            - { value: rumah-batik-bintan, label: Rumah Batik Bintan }
-            - { value: pengudang-mangrove-tours, label: Pengudang Mangrove Tours }
-            - { value: dcamils-bamboo, label: D'Camils Bamboo }
-            - { value: madun-castle, label: Madun Castle }
+        options: { collection: sites, label: '{name}' }
       - name: video
         label: Directions video
         type: object
@@ -309,6 +303,7 @@ content:
         label: Text under the headline
         type: text
         localized: true
+        description: '{Number} turns into how many locations there are.'
       - name: heroPhoto
         label: Big photo at the top
         type: object
@@ -333,10 +328,16 @@ content:
         label: Heading above the site cards
         type: string
         localized: true
+        description: '{Number} turns into how many locations there are.'
       - name: sitesIntro
         label: Text above the site cards
         type: string
         localized: true
+      - name: searchText
+        label: Text shown in Google results
+        type: text
+        localized: true
+        description: '{number} turns into how many locations there are.'
       - name: badgeName
         label: Name in the round badge
         type: text

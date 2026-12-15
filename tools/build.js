@@ -5,7 +5,8 @@
  *   node tools/build.js
  *
  * 1. Reads content/sites/*.json and content/home.json (the files Pages CMS edits) and checks every record.
- *    If anything required is wrong it stops and changes nothing.
+ *    If anything required is wrong it stops and changes nothing. A new location that is not complete yet
+ *    is left out, so it never holds up the rest of the website.
  * 2. Rewrites the menu, site cards and editable text on index.html, and js/sites-data.js (used by the map).
  * 3. Writes one page per site to sites/<slug>.html.
  * 4. Does the same in Bahasa Indonesia (id/) and Mandarin (zh/). Labels and buttons come from
@@ -18,17 +19,19 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const { readContent, tx, str } = require(path.join(__dirname, 'content.js'));
-const { sites: SITES, text: SITE_TEXT, home: HOME, errors: contentErrors } = readContent();
+const { sites: ALL_SITES, text: SITE_TEXT, home: HOME, errors: contentErrors, siteErrors } = readContent();
 const { esc, hasValidLocation, hasMapSpot, MAP, dirURL, mapSVG, picture, glyph, XY, uiFor, t, localize } = require(path.join(ROOT, 'js/shared.js'));
 
 // ---------- 1. Validate ----------
-const errors = [...contentErrors], warnings = [];
+const allErrors = [...contentErrors], warnings = [], skipped = [];
+const hasPage = s => fs.existsSync(path.join(ROOT, 'sites', `${s.slug}.html`));
 const isHttps = u => { try { return new URL(u).protocol === 'https:'; } catch { return false; } };
 const okHref = h => /^(tel:\+?[0-9]{6,}|mailto:[^@\s]+@[^@\s]+\.[^@\s]+)$/.test(h) || isHttps(h);
 const slugs = new Set();
 
-SITES.forEach((s, i) => {
-  const where = `Site ${i + 1} (${s.name || s.slug || 'unnamed'})`;
+const SITES = ALL_SITES.filter(s => {
+  const where = s.name || s.slug || 'A site without a name';
+  const errors = siteErrors.get(s).map(e => `${where}: ${e}`), noteCount = warnings.length;
   if (!s.name) errors.push(`${where}: missing name`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.slug || '')) errors.push(`${where}: slug must be lowercase letters, numbers and hyphens`);
   if (slugs.has(s.slug)) errors.push(`${where}: slug "${s.slug}" is used twice`);
@@ -37,7 +40,7 @@ SITES.forEach((s, i) => {
   if (hasLatLng && !hasValidLocation(s)) errors.push(`${where}: the map coordinates are outside Bintan. Check that the two numbers are the right way round`);
   if (!hasLatLng && !s.directionsUrl && !s.accessNote) errors.push(`${where}: needs map coordinates, a Google Maps link or a note on how to get there`);
   if (s.directionsUrl && !isHttps(s.directionsUrl)) errors.push(`${where}: the Google Maps link must be a full https:// link`);
-  if (s.accessVia && !SITES.some(o => o.slug === s.accessVia)) errors.push(`${where}: accessVia "${s.accessVia}" is not a site slug`);
+  if (s.accessVia && !ALL_SITES.some(o => o.slug === s.accessVia)) warnings.push(`${where}: "Visitors set off from" points to a location that is gone, so its button is left out`);
   if (s.video && s.video.src && !/^https?:/.test(s.video.src) && !fs.existsSync(path.join(ROOT, 'sites', s.video.src))) errors.push(`${where}: video file not found: ${s.video.src}`);
   if (s.steps && s.steps.video && s.steps.video.src && !fs.existsSync(path.join(ROOT, 'sites', s.steps.video.src))) errors.push(`${where}: step video file not found: ${s.steps.video.src}`);
   [s.logo && s.logo.src, s.flyer && s.flyer.src, ...((s.flyer && s.flyer.pages) || []), ...['id', 'zh'].flatMap(c => { const o = SITE_TEXT[c][s.slug]; return [o.flyerSrc, ...(o.flyerPages || [])]; }), s.video && s.video.poster, s.steps && s.steps.video && s.steps.video.poster]
@@ -59,12 +62,21 @@ SITES.forEach((s, i) => {
   if (!(s.contacts || []).length) warnings.push(`${where}: no contact details yet (the PRD needs at least one before launch)`);
   if (!(s.photos || []).length) warnings.push(`${where}: no photos yet, showing the cartoon placeholder`);
   if (!s.approved) warnings.push(`${where}: not marked approved, page shows a draft note`);
+  if (!errors.length) return true;
+  if (hasPage(s)) { allErrors.push(...errors); return true; }
+  warnings.length = noteCount;                      // new and not finished: wait until it is
+  skipped.push(`${where} is not on the website yet. Still needed: ${errors.map(e => e.slice(where.length + 2)).join('; ')}`);
+  slugs.delete(s.slug);
+  return false;
 });
+const errors = allErrors;
+const notice = msg => console.warn(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `  note: ${msg}`);
+skipped.forEach(notice);
 
 warnings.forEach(w => console.warn('  note: ' + w));
 const warnCount = warnings.length;
 if (errors.length) {
-  errors.forEach(e => console.error('  ERROR: ' + e));
+  errors.forEach(e => console.error((process.env.GITHUB_ACTIONS ? '::error::' : '  ERROR: ') + e));
   console.error(`\n${errors.length} problem(s) found. Nothing was written. Correct them in Pages CMS (or content/) and run again.`);
   process.exit(1);
 }
@@ -129,13 +141,24 @@ if (!SOURCE_HTML.includes('<!-- LANG-SWITCH:START')) { console.error('ERROR: ind
 
 // Text, pictures and links on the home page that can be changed in Pages CMS (content/home.json).
 // In index.html they are marked data-edit="<field>" (text), data-edit-img (picture) or data-edit-href (link).
-const homeText = (key, L) => tx(HOME[key], L.code) || tx(HOME[key], 'en');
+// {number} (or {Number} at the start of a sentence) becomes how many locations there are.
+const NUMBERS = {
+  en: 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' '),
+  id: 'nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas'.split(' ').concat('dua tiga empat lima enam tujuh delapan sembilan'.split(' ').map(n => `${n} belas`), 'dua puluh'),
+  zh: '零 一 两 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十'.split(' ')
+};
+const numbered = (text, L) => {
+  const n = NUMBERS[L.code][SITES.length] || String(SITES.length);
+  return text.replace(/\{number\}/g, n).replace(/\{Number\}/g, n[0].toUpperCase() + n.slice(1));
+};
+const homeText = (key, L) => numbered(tx(HOME[key], L.code) || tx(HOME[key], 'en'), L);
 const homeImg = key => str((HOME[key] || {}).image).replace(/^\/+/, '');
 ['heroPhoto', 'badgeLogo'].forEach(k => { if (homeImg(k) && !fs.existsSync(path.join(ROOT, homeImg(k)))) errors.push(`Home page: picture not found: ${homeImg(k)}`); });
 if (str(HOME.badgeLink) && !isHttps(str(HOME.badgeLink))) errors.push('Home page: the badge link must be a full https:// link');
 const noMarks = html => html.replace(/ data-edit(?:-img|-href)?="\w+"/g, '');   // only index.html needs the marks
 const attr = (tag, name, v) => tag.replace(new RegExp(`(\\s${name}=")[^"]*"`), (_, a) => `${a}${esc(v)}"`);
 const applyHome = (html, L) => html
+  .replace(/<meta name="description"[^>]*>/, m => (homeText('searchText', L) ? attr(m, 'content', homeText('searchText', L)) : m))
   .replace(/(<(\w+)[^>]*\sdata-edit="(\w+)"[^>]*>)[\s\S]*?(<\/\2>)/g, (m, open, _t, key, close) => (homeText(key, L) ? open + esc(homeText(key, L)).replace(/\r?\n/g, '<br>') + close : m))
   .replace(/<img[^>]*\sdata-edit-img="(\w+)"[^>]*>/g, (m, key) => {
     const p = HOME[key] || {}, alt = tx(p.alt, L.code) || tx(p.alt, 'en');
@@ -312,9 +335,24 @@ BUILT.forEach(L => {
   fs.mkdirSync(sitesDir, { recursive: true });
   fs.writeFileSync(path.join(base, 'index.html'), HOMES[L.code]);
   S.forEach((s, i) => fs.writeFileSync(path.join(sitesDir, `${s.slug}.html`), sitePage(L, S, s, i)));
-  // Flag pages left over from sites that were removed or renamed.
-  fs.readdirSync(sitesDir).filter(f => f.endsWith('.html') && !slugs.has(f.slice(0, -5)))
-    .forEach(f => console.warn(`  note: ${L.dir}sites/${f} is no longer in the data. Delete it if the site was removed.`));
+  // Take away pages left over from locations that were deleted (only pages this script made).
+  fs.readdirSync(sitesDir).filter(f => f.endsWith('.html') && !slugs.has(f.slice(0, -5))).forEach(f => {
+    const page = path.join(sitesDir, f);
+    if (fs.readFileSync(page, 'utf8').includes('Generated by tools/build.js')) { fs.unlinkSync(page); console.log(`  removed ${L.dir}sites/${f}`); }
+  });
 });
+
+// Keep the list of pages for search engines in step: add new locations, drop deleted ones.
+const mapFile = path.join(ROOT, 'sitemap.xml');
+if (fs.existsSync(mapFile)) {
+  const before = fs.readFileSync(mapFile, 'utf8');
+  const base = (before.match(/<loc>(https?:\/\/[^/<]+\/)/) || [])[1];
+  let xml = before.replace(/\s*<url>(?:(?!<\/url>)[\s\S])*?\/sites\/([a-z0-9-]+)\.html<\/loc>[\s\S]*?<\/url>/g, (m, slug) => (slugs.has(slug) ? m : ''));
+  if (base) BUILT.forEach(L => SITES.forEach(s => {
+    const loc = `${base}${L.dir}sites/${s.slug}.html`;
+    if (!xml.includes(`<loc>${loc}</loc>`)) xml = xml.replace(/\s*<\/urlset>/, () => `\n  <url>\n       <loc>${loc}</loc>\n       <priority>0.8000</priority>\n  </url>\n</urlset>`);
+  }));
+  if (xml !== before) fs.writeFileSync(mapFile, xml);
+}
 
 console.log(`\nBuilt ${SITES.length} site pages and the home page in ${BUILT.map(L => L.name).join(', ')}.`);

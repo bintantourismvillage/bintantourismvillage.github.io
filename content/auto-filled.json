@@ -1,0 +1,46 @@
+{
+ "note": "Kept by tools/fill.js: positions and translations it filled in. Do not edit.",
+ "map": {
+  "dcamils-bamboo": {
+   "link": "",
+   "coordinates": "",
+   "pinX": "786",
+   "pinY": "195"
+  },
+  "gudem-bee-farm": {
+   "link": "https://maps.app.goo.gl/PHMM2EAGjqcHFMwo8",
+   "coordinates": "1.1192064, 104.4661932",
+   "pinX": "644",
+   "pinY": "298"
+  },
+  "kopi-sangit-bawah-langit": {
+   "link": "https://maps.app.goo.gl/y4rVDJGFJF95ZBATA",
+   "coordinates": "1.0982363, 104.3666793",
+   "pinX": "400",
+   "pinY": "352"
+  },
+  "madun-castle": {
+   "link": "https://maps.app.goo.gl/6362KgKzxxedb9FT8",
+   "coordinates": "1.1904249, 104.5512055",
+   "pinX": "852",
+   "pinY": "137"
+  },
+  "pengudang-mangrove-tours": {
+   "link": "https://maps.app.goo.gl/n9pMrZ4rPxB8643J8",
+   "coordinates": "1.1681534, 104.4974207",
+   "pinX": "720",
+   "pinY": "203"
+  },
+  "rumah-batik-bintan": {
+   "link": "https://maps.app.goo.gl/fgQCp3aKtRxugno27",
+   "coordinates": "1.060801, 104.3760831",
+   "pinX": "423",
+   "pinY": "442"
+  }
+ },
+ "text": {
+  "en": {},
+  "id": {},
+  "zh": {}
+ }
+}

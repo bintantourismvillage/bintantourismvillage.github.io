@@ -1,14 +1,6 @@
 {
-  "name": {
-    "en": "Pengudang Mangrove Tours",
-    "id": "",
-    "zh": ""
-  },
-  "menuName": {
-    "en": "Pengudang Mangrove",
-    "id": "",
-    "zh": ""
-  },
+  "name": "Pengudang Mangrove Tours",
+  "menuName": "Pengudang Mangrove",
   "summary": {
     "en": "An eco-tourism village where you can tour the mangroves, go kayaking and plant a mangrove.",
     "id": "Desa ekowisata dimana anda dapat menjelajahi hutan mangrove, berkayak dan menanam mangrove.",

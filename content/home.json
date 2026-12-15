@@ -10,9 +10,9 @@
     "zh": "自然 · 文化 · 社区"
   },
   "intro": {
-    "en": "Six local places across the island, run by the people who live there. Pick a site to read about it, see where it is and get in touch with its hosts.",
-    "id": "Enam tempat lokal di penjuru Bintan, dikelola oleh warga yang tinggal di sana. Pilih salah satu tempat untuk membaca kisahnya, melihat lokasinya, dan menghubungi pengelolanya.",
-    "zh": "探索岛上六处由当地居民经营的特色景点。点击一个景点，查看它的具体位置，了解景点背后的故事，并联系当地的经营者获取详细信息。"
+    "en": "{Number} local places across the island, run by the people who live there. Pick a site to read about it, see where it is and get in touch with its hosts.",
+    "id": "{Number} tempat lokal di penjuru Bintan, dikelola oleh warga yang tinggal di sana. Pilih salah satu tempat untuk membaca kisahnya, melihat lokasinya, dan menghubungi pengelolanya.",
+    "zh": "探索岛上{number}处由当地居民经营的特色景点。点击一个景点，查看它的具体位置，了解景点背后的故事，并联系当地的经营者获取详细信息。"
   },
   "heroPhoto": {
     "image": "/assets/images/hero.jpg",
@@ -33,9 +33,9 @@
     "zh": "民丹岛位于印度尼西亚廖内群岛，从新加坡乘渡轮即可轻松抵达。这里远离度假村，宁静的村庄守护着红树林。 村民们与自然和谐共生， 保留着许多传统的生活方式：养蜂、用柴火烘焙咖啡，手工绘制蜡染。"
   },
   "sitesTitle": {
-    "en": "Six places to visit",
-    "id": "Enam tempat untuk dikunjungi",
-    "zh": "六个值得一游的地方"
+    "en": "{Number} places to visit",
+    "id": "{Number} tempat untuk dikunjungi",
+    "zh": "{number}个值得一游的地方"
   },
   "sitesIntro": {
     "en": "Every place on the map, listed here too.",
@@ -50,5 +50,10 @@
   "badgeLogo": {
     "image": "/assets/images/forkom-deswita-logo.png"
   },
-  "badgeLink": "https://www.instagram.com/forkomdeswita_bintan/"
+  "badgeLink": "https://www.instagram.com/forkomdeswita_bintan/",
+  "searchText": {
+    "en": "Find {number} nature, culture and community tourism sites on Bintan island, Indonesia, on one map, and get in touch with the people who run them.",
+    "id": "Temukan {number} tempat wisata alam, budaya dan berbasis masyarakat di Pulau Bintan, Indonesia, dalam satu peta, dan hubungi langsung para pengelolanya.",
+    "zh": "在一张地图上找到印度尼西亚民丹岛的{number}个自然、文化与社区旅游景点，并直接联系当地的经营者。"
+  }
 }

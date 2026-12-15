@@ -5,16 +5,8 @@
     "icon": "castle",
     "tag": "Culture"
   },
-  "name": {
-    "en": "Madun Castle",
-    "id": "",
-    "zh": ""
-  },
-  "menuName": {
-    "en": "Madun Castle",
-    "id": "",
-    "zh": ""
-  },
+  "name": "Madun Castle",
+  "menuName": "Madun Castle",
   "summary": {
     "en": "A castle built over 20 years from rubbish Pak Madun collected on the beach.",
     "id": "Istana yang dibangun selama 20 tahun dari sampah yang dikumpulkan Pak Madun di pantai.",

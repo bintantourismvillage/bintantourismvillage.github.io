@@ -5,7 +5,8 @@
  *   content/sites/<slug>.json   One file per site: text, photos, contacts, map, video...
  *   content/home.json           Home page headline, photo and text.
  *
- * Text is stored once per language: { en, id, zh }. A blank id or zh shows the English.
+ * Text is stored once per language: { en, id, zh }. A blank id or zh shows the English
+ * (tools/fill.js translates blank ones before the build). Names are the same in every language.
  * Contacts are stored the way people write them (a phone number, an @name) and turned into links here.
  */
 const fs = require('fs');
@@ -17,7 +18,9 @@ const CODES = ['id', 'zh'];
 
 const str = v => (v === undefined || v === null ? '' : String(v)).trim();
 // One language of a text field. Plain strings (not split by language) count as English.
-const tx = (v, code) => (v && typeof v === 'object' ? str(v[code]) : code === 'en' ? str(v) : '');
+// Text written in only one other language stands in for the English until it is translated.
+const tx = (v, code) => (v && typeof v === 'object' ? str(v[code]) || (code === 'en' ? str(v.id) || str(v.zh) : '') : code === 'en' ? str(v) : '');
+const slugify = v => v.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const list = v => (Array.isArray(v) ? v.filter(Boolean) : v ? [v] : []);
 const paras = v => v.split(/\r?\n\s*\r?\n/).map(p => p.replace(/\s*\r?\n\s*/g, ' ').trim()).filter(Boolean);
 // Pages CMS saves /assets/...; the site pages need ../assets/...
@@ -51,10 +54,11 @@ const contactLink = (type, v) => {
   return /^https:\/\/\S+$/.test(v) ? { value: shortLink(v), href: v } : `"${v}" should be a full link starting with https://`;
 };
 
-function siteFrom(slug, d, errors) {
+function siteFrom(slug, d) {
+  const errors = [];
   const en = k => tx(d[k], 'en');
   const name = en('name') || slug;
-  const bad = msg => errors.push(`${name}: ${msg}`);
+  const bad = msg => errors.push(msg);
   const s = { slug, name: en('name'), navName: en('menuName') || en('name') };
   const tr = {}; CODES.forEach(c => { tr[c] = {}; });
   // Copy one text field into the English record and each translation.
@@ -80,7 +84,7 @@ function siteFrom(slug, d, errors) {
   const num = v => (str(v) === '' ? NaN : Number(v));
   [s.mapX, s.mapY] = [num(map.pinX), num(map.pinY)];
   if (s.lat !== undefined && (Number.isNaN(s.mapX) || Number.isNaN(s.mapY))) [s.mapX, s.mapY] = pinFor(s.lat, s.lng);
-  if (str(d.accessVia)) s.accessVia = str(d.accessVia);
+  if (str(d.accessVia)) s.accessVia = path.basename(str(d.accessVia), '.json');   // saved as content/sites/<slug>.json
 
   s.photos = list(d.photos).filter(p => str(p.image)).map((p, i) => {
     const o = { src: file(p.image), alt: tx(p.alt, 'en') || `${name}, photo ${i + 1}` };
@@ -126,7 +130,7 @@ function siteFrom(slug, d, errors) {
 
   const art = d.art || {};
   Object.assign(s, { hue: str(art.colour), icon: str(art.icon), tag: str(art.tag), approved: d.approved !== false });
-  return { site: s, order: num(d.order), tr };
+  return { site: s, order: num(d.order), tr, errors };
 }
 
 const readJson = (f, errors) => {
@@ -136,12 +140,12 @@ const readJson = (f, errors) => {
 function readContent() {
   const errors = [], dir = path.join(DIR, 'sites');
   const rows = fs.readdirSync(dir).filter(f => f.endsWith('.json'))
-    .map(f => { const d = readJson(path.join(dir, f), errors); return d && siteFrom(path.basename(f, '.json'), d, errors); })
+    .map(f => { const d = readJson(path.join(dir, f), errors); return d && siteFrom(slugify(path.basename(f, '.json')), d); })
     .filter(Boolean)
     .sort((a, b) => (Number.isNaN(a.order) ? 999 : a.order) - (Number.isNaN(b.order) ? 999 : b.order) || (a.site.slug < b.site.slug ? -1 : 1));
-  const text = {};
+  const text = {}, siteErrors = new Map(rows.map(r => [r.site, r.errors]));
   CODES.forEach(c => { text[c] = {}; rows.forEach(r => { text[c][r.site.slug] = r.tr[c]; }); });
-  return { sites: rows.map(r => r.site), text, home: readJson(path.join(DIR, 'home.json'), errors) || {}, errors };
+  return { sites: rows.map(r => r.site), text, home: readJson(path.join(DIR, 'home.json'), errors) || {}, errors, siteErrors };
 }
 
 module.exports = { readContent, tx, str };
