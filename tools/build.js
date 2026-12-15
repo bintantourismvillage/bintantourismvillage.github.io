@@ -127,8 +127,9 @@ if (!SOURCE_HTML.includes('<!-- LANG-SWITCH:START')) { console.error('ERROR: ind
 const homeFor = L => {
   const UI = uiFor(L.data), S = localize(SITES, L.data);
   const cards = S.map(s => `<li><a class="card" href="sites/${esc(s.slug)}.html">${picture(s, 0, true)}<h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p></a></li>`).join('\n');
-  const navItems = [`<li><a class="home" href="index.html" aria-current="page">${esc(UI.home)}</a></li>`]
-    .concat(S.map(s => `<li><a href="sites/${esc(s.slug)}.html">${esc(s.navName || s.name)}</a></li>`)).join('\n');
+  const siteLinks = S.map(s => `<li><a href="sites/${esc(s.slug)}.html">${esc(s.navName || s.name)}</a></li>`).join('\n');
+  const navItems = `<li><a class="home" href="index.html" aria-current="page">${esc(UI.home)}</a></li>
+<li class="sites-menu"><details><summary>${esc(UI.sites)}</summary><ul>${siteLinks}</ul></details></li>`;
   let html = L.data ? translateHome(SOURCE_HTML, L) : SOURCE_HTML;
   html = fill(fill(html, 'SITE-NAV', navItems), 'SITE-CARDS', cards);
   if (html.includes('<!-- SITE-CIRCLES:START')) html = fill(html, 'SITE-CIRCLES', S.map(s => `<li><a class="circle" href="sites/${esc(s.slug)}.html">${glyph(s)}<span>${esc(s.name)}</span></a></li>`).join('\n'));
