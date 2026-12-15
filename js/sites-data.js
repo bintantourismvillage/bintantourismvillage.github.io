@@ -383,6 +383,11 @@
     "src": "../assets/images/dcamils-bamboo/workbench.jpg",
     "alt": "The workshop bench with a drill, sandpaper and freshly cut bamboo straws",
     "focus": "center 68%"
+   },
+   {
+    "src": "../assets/images/clean-batik-stamp-line-art.png",
+    "alt": "batik pattern",
+    "focus": "center 50%"
    }
   ],
   "website": "",
@@ -628,7 +633,8 @@
     "Serumpun bambu kecil tumbuh di luar ruangan, jenis yang dipakai untuk membuat sedotan",
     "Batang-batang bambu panjang diletakkan di atas meja kerja, siap dipotong",
     "Seseorang memakai alat listrik pada bambu, di samping tumpukan sedotan bambu yang sudah dipotong di atas meja kayu",
-    "Meja kerja bengkel dengan bor, amplas dan sedotan bambu yang baru dipotong"
+    "Meja kerja bengkel dengan bor, amplas dan sedotan bambu yang baru dipotong",
+    ""
    ],
    "steps": {
     "title": "Membuat sedotan bambu dalam empat langkah",
@@ -798,7 +804,8 @@
     "户外生长的一丛细竹，正是用来做吸管的竹子",
     "横放在工作台上、等待切割的长竹竿",
     "有人用电动工具加工竹子，旁边的木桌上堆着切好的竹吸管",
-    "工作台上放着电钻、砂纸和刚切好的竹吸管"
+    "工作台上放着电钻、砂纸和刚切好的竹吸管",
+    ""
    ],
    "steps": {
     "title": "四步做一根竹吸管",
