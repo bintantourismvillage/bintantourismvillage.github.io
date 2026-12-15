@@ -501,59 +501,6 @@
   "icon": "castle",
   "tag": "Culture",
   "approved": true
- },
- {
-  "slug": "d-primahotel",
-  "name": "D'Primahotel",
-  "navName": "D'Primahotel",
-  "summary": "A wonderful place to rest while you explore the wonders of Bintan",
-  "description": [
-   "d’primahotel Lagoi Bintan invites you to unwind in the tropical paradise of Bintan Island. Nestled in the scenic Lagoi area, the hotel offers a peaceful retreat just minutes from white-sand beaches, crystal-clear waters, and top island attractions. Perfect for weekend getaways or relaxed business trips, each room features cozy bedding, free high-speed Wi-Fi, a flat-screen TV, and a refreshing rain shower. Enjoy the serene atmosphere, explore nearby nature spots, or simply soak up the sun. Whether you're here to relax or explore, d’primahotel Lagoi Bintan delivers comfort, value, and island charm in one unforgettable stay. Escape the ordinary—stay where the island spirit lives."
-  ],
-  "address": "Jl. Kota Kapur, Sebong Lagoi, Kec. Tlk. Sebong, Kabupaten Bintan, Kepulauan Riau 29152, Indonesia",
-  "logo": {
-   "src": "../assets/images/deswita-logo-gmail-2048.png",
-   "alt": "desawisata"
-  },
-  "directionsUrl": "https://maps.app.goo.gl/xCFTS4GuPDHTMZuF7",
-  "lat": 1.1513667,
-  "lng": 104.330788,
-  "mapX": 312,
-  "mapY": 231,
-  "photos": [
-   {
-    "src": "../assets/images/images.jpeg",
-    "alt": "sign",
-    "focus": "center 50%"
-   },
-   {
-    "src": "../assets/images/images-3.jpeg",
-    "alt": "bed",
-    "focus": "center 0%"
-   },
-   {
-    "src": "../assets/images/images-4.jpeg",
-    "alt": "bed",
-    "focus": "center 50%"
-   }
-  ],
-  "website": "https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://dprimahotel.com/dprimahotel-lagoi-bintan/&ved=2ahUKEwjxxMTI39WYAxUnxzgGHfEvHiUQFnoECA8QAQ&usg=AOvVaw2vl5Et776BfDWvcng5kor1",
-  "contacts": [
-   {
-    "type": "phone",
-    "value": "+62 813-7276-6903",
-    "href": "tel:+6281372766903"
-   },
-   {
-    "type": "instagram",
-    "value": "@dprimahotel",
-    "href": "https://www.instagram.com/dprimahotel/"
-   }
-  ],
-  "hue": "",
-  "icon": "",
-  "tag": "",
-  "approved": true
  }
 ];
   const TEXT = {
@@ -726,18 +673,6 @@
    "video": {
     "caption": "Cara menuju istana Pak Madun"
    }
-  },
-  "d-primahotel": {
-   "summary": "Tempat yang indah untuk beristirahat sambil menjelajahi keindahan Bintan",
-   "description": [
-    "d’primahotel Lagoi Bintan mengundang anda untuk bersantai di surga tropis Pulau Bintan. Terletak di kawasan Lagoi yang indah, hotel ini menawarkan tempat peristirahatan yang tenang, hanya beberapa menit dari pantai berpasir putih, perairan jernih, dan atraksi wisata terbaik di pulau ini. Cocok untuk liburan akhir pekan atau perjalanan bisnis yang santai, setiap kamar dilengkapi dengan tempat tidur yang nyaman, Wi-Fi berkecepatan tinggi gratis, TV layar datar, dan pancuran hujan yang menyegarkan. Nikmati suasana yang tenang, jelajahi tempat-tempat alam di sekitarnya, atau sekadar berjemur di bawah sinar matahari. Baik anda datang untuk bersantai maupun menjelajah, d’primahotel Lagoi Bintan menghadirkan kenyamanan, nilai tambah, dan pesona pulau dalam satu pengalaman menginap yang tak terlupakan. Lepaskan diri dari rutinitas sehari-hari—tinggallah di tempat di mana semangat pulau hidup."
-   ],
-   "logoAlt": "desawisata",
-   "photos": [
-    "tanda",
-    "tempat tidur",
-    "tempat tidur"
-   ]
   }
  },
  "zh": {
@@ -908,18 +843,6 @@
    "video": {
     "caption": "如何前往 Pak Madun 的城堡"
    }
-  },
-  "d-primahotel": {
-   "summary": "在探索民丹岛奇观的同时，这里是您休憩的绝佳去处",
-   "description": [
-    "宾坦拉戈伊d’primahotel诚邀您在宾坦岛这片热带天堂中尽享惬意时光。 酒店坐落于风景如画的拉戈伊地区，距离白沙滩、清澈见底的海水以及岛上顶级景点仅数分钟路程，为您提供一处宁静的休憩之所。无论是周末度假还是轻松的商务旅行，这里都是理想之选。每间客房均配备舒适的寝具、免费高速Wi-Fi、平板电视以及令人神清气爽的雨淋式花洒。 您可以尽享宁静氛围，探索附近的自然景点，或只是慵懒地沐浴阳光。无论您是来此放松身心还是探索岛屿，d’primahotel Lagoi Bintan 都将为您带来舒适、超值体验与岛屿魅力，让您度过一段难忘的时光。告别平庸——入住这座充满岛屿灵气的酒店。"
-   ],
-   "logoAlt": "desawisata",
-   "photos": [
-    "登录",
-    "床",
-    "床"
-   ]
   }
  }
 };
