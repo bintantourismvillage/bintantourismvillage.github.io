@@ -10,4 +10,4 @@ Pengudang village set up its tourism to promote eco-tourism. For the community, 
 
 Local people may cut mangroves and make use of them, as long as they keep replanting so the forest stays sustainable. Money from eco-tourism helps fund mangrove rehabilitation, and the village is passing this knowledge on to the next generation.
 
-Visitors can join a mangrove tour, go kayaking and plant mangroves themselves. (Testing)
+Visitors can join a mangrove tour, go kayaking and plant mangroves themselves.
