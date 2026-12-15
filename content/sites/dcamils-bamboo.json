@@ -1,4 +1,10 @@
 {
+  "order": 5,
+  "art": {
+    "colour": "#dff0d3",
+    "icon": "bamboo",
+    "tag": "Nature"
+  },
   "name": {
     "en": "D'Camils Bamboo",
     "id": "",
@@ -79,6 +85,14 @@
       },
       "focus": 68,
       "whole": false
+    },
+    {
+      "alt": {
+        "en": "batik pattern"
+      },
+      "whole": false,
+      "image": "/assets/images/clean-batik-stamp-line-art.png",
+      "focus": 50
     }
   ],
   "contacts": [
@@ -192,11 +206,5 @@
       "zh": "第 1 步视频：切割竹子"
     }
   },
-  "approved": true,
-  "order": 5,
-  "art": {
-    "colour": "#dff0d3",
-    "icon": "bamboo",
-    "tag": "Nature"
-  }
+  "approved": true
 }
