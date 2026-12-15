@@ -216,3 +216,17 @@ footer b{font-size:18px;letter-spacing:.06em}
 .gal img.whole{object-fit:contain;background:var(--sky2)}
 .contact li{display:flex;gap:.35em;align-items:baseline}.contact .cvals{min-width:0;overflow-wrap:anywhere}
 .contact li>strong{flex:none;white-space:nowrap}
+
+/* ---- Language switch (menu bar) ---- */
+.langs{position:relative;display:flex;align-items:center;margin:0 14px 0 10px}
+.langs summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border:2px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);font:700 13px var(--font);cursor:pointer;white-space:nowrap}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary:hover{background:var(--sky2)}
+.langs ul{position:absolute;right:0;top:calc(100% + 8px);list-style:none;margin:0;padding:8px;background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(29,52,99,.18);min-width:200px;z-index:60}
+.langs a{display:block;padding:9px 14px;border-radius:12px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px}
+.langs a:hover{background:var(--sky2)}
+.langs a[aria-current]{background:var(--sky)}
+@media(max-width:1100px){.langs{margin:0 0 0 10px}}
+/* Mandarin pages: use a Chinese font first so characters display in their Simplified forms */
+html[lang="zh-Hans"]{--font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Zen Maru Gothic",sans-serif}
+html[lang="zh-Hans"] body{letter-spacing:.04em}

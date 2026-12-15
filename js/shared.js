@@ -91,7 +91,60 @@
     return art(s, i % 3);
   };
 
-  const API = { esc, BOUNDS, hasValidLocation, MAP, hasMapSpot, XY, dirURL, mapSVG, art, glyph, picture };
+  // ---------- Languages ----------
+  // English text for the labels and buttons the pages are built with. Translations of these
+  // live in js/lang/<code>.js (ui), next to translations of the home page and each site.
+  const UI_EN = {
+    home: 'Home', sites: 'Sites', skip: 'Skip to content', language: 'Language',
+    titleSuffix: ' — Discover Bintan',
+    galLabel: 'Pictures of {name}. Use the arrow keys to scroll.', prevPic: 'Previous picture', nextPic: 'Next picture',
+    illustrations: 'Illustrations stand in for approved photos.',
+    about: 'About', aboutName: 'About {name}', stepsDefault: 'What to expect',
+    flyer: 'Flyer', flyerPage: '{title}, page {n}', flyerDownload: 'Download the flyer (PDF)',
+    draft: 'Draft description, to be replaced with approved content.',
+    sideLabel: 'Location and contact', whereItIs: 'Where it is', miniMap: 'Map showing where {name} is on Bintan, circled',
+    videoSoon: 'Video coming soon: {caption}.', videoSoonDefault: 'how to get here',
+    directions: 'Open directions to {name}', opensMaps: ' (opens Google Maps)',
+    startAt: 'Start at {name}', visitWebsite: 'Visit the {name} website',
+    hours: 'Opening hours', source: 'Source: {source}', getInTouch: 'Get in touch',
+    contactsTbd: 'Contact details for {name} will be added once the project team confirms them.',
+    opsHoursChange: 'Opening hours can change, for example on public holidays, and so can prices, availability and bookings.',
+    opsAllChange: 'Opening hours, prices, availability and bookings can change.',
+    opsCheckWebsite: 'Please check with {name} directly through its website or the contact details above before you visit.',
+    opsCheckContacts: 'Please check with {name} directly using the contact details above before you visit.',
+    moreSites: 'More sites', backToMap: '← Back to the map',
+    labels: { phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', other: 'Contact' },
+    close: 'Close', viewSite: 'View site →',
+    mapFail: 'The map could not load.', mapFailLink: 'Browse all sites in the list below.'
+  };
+  // UI text for one language (falls back to English for anything not translated).
+  const uiFor = lang => {
+    const ui = (lang && lang.ui) || {};
+    return Object.assign({}, UI_EN, ui, { labels: Object.assign({}, UI_EN.labels, ui.labels || {}) });
+  };
+  // Fill {placeholders}: t('About {name}', { name: 'Madun Castle' })
+  const t = (text, vars = {}) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+
+  // The site list in one language: each site's text is replaced by its translation in
+  // js/lang/<code>.js where one exists. Contacts, links, photos files and map pins stay the same.
+  const pick = (o, keys) => keys.reduce((r, k) => (o[k] ? Object.assign(r, { [k]: o[k] }) : r), {});
+  const localize = (sites, lang) => sites.map(s => {
+    const tr = lang && lang.sites && lang.sites[s.slug];
+    if (!tr) return s;
+    const o = Object.assign({}, s);
+    ['name', 'navName', 'summary', 'description', 'accessNote', 'address'].forEach(k => { if (tr[k]) o[k] = tr[k]; });
+    if (s.steps && tr.steps) {
+      o.steps = Object.assign({}, s.steps, { title: tr.steps.title || s.steps.title, items: tr.steps.items || s.steps.items });
+      if (s.steps.video && tr.steps.video) o.steps.video = Object.assign({}, s.steps.video, pick(tr.steps.video, ['label', 'caption']));
+    }
+    if (s.hours && tr.hours) o.hours = Object.assign({}, s.hours, pick(tr.hours, ['text', 'source']));
+    if (s.video && tr.video) o.video = Object.assign({}, s.video, pick(tr.video, ['caption']));
+    if (s.flyer && tr.flyerTitle) o.flyer = Object.assign({}, s.flyer, { title: tr.flyerTitle });
+    if (s.photos && tr.photos) o.photos = s.photos.map((p, i) => tr.photos[i] ? Object.assign({}, p, { alt: tr.photos[i] }) : p);
+    return o;
+  });
+
+  const API = { esc, BOUNDS, hasValidLocation, MAP, hasMapSpot, XY, dirURL, mapSVG, art, glyph, picture, UI_EN, uiFor, t, localize };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.Bintan = API;
 })(typeof window !== 'undefined' ? window : globalThis);

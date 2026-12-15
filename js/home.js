@@ -9,12 +9,17 @@
   const big = document.getElementById('bigmap');
   const pop = document.getElementById('pop');
   try {
-    const { esc, XY, mapSVG } = window.Bintan;
-    const SITES = window.SITES;
+    const { esc, XY, mapSVG, uiFor, localize } = window.Bintan;
+    // On the Indonesian and Mandarin home pages, use that language's text and labels.
+    const code = document.documentElement.dataset.lang || 'en';
+    const lang = (window.BINTAN_LANG || {})[code];
+    const UI = uiFor(lang);
+    const SITES = localize(window.SITES, lang);
+    const root = document.documentElement.dataset.root || '';   // path back to the main folder
     const pageFor = s => `sites/${s.slug}.html`;
 
     const tip = document.getElementById('tip');
-    big.innerHTML = mapSVG(SITES);
+    big.innerHTML = mapSVG(SITES, { base: root });
 
     // Screen position (inside the map box) of a point on the map picture.
     const toBox = (x, y) => {
@@ -44,7 +49,7 @@
       const br = box.getBoundingClientRect(), [px, py] = toBox(...XY(s));
       pop.style.left = Math.min(Math.max(px, 130), br.width - 130) + 'px';
       pop.style.top = Math.max(py, 190) + 'px';
-      pop.innerHTML = `<button type="button" aria-label="Close">×</button><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><a href="${pageFor(s)}">View site →</a>`;
+      pop.innerHTML = `<button type="button" aria-label="${esc(UI.close)}">×</button><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><a href="${pageFor(s)}">${esc(UI.viewSite)}</a>`;
       pop.hidden = false;
       pop.querySelector('a').focus();
     };
@@ -57,6 +62,7 @@
   } catch (err) {
     // Map failed: say so and point to the list, which still works.
     console.error('Discover Bintan map failed to load', err);
-    box.innerHTML = '<p class="mapfail">The map could not load. <a href="#sites">Browse all sites in the list below.</a></p>';
+    const UI = window.Bintan && window.Bintan.uiFor ? window.Bintan.uiFor((window.BINTAN_LANG || {})[document.documentElement.dataset.lang]) : { mapFail: 'The map could not load.', mapFailLink: 'Browse all sites in the list below.' };
+    box.innerHTML = `<p class="mapfail">${UI.mapFail} <a href="#sites">${UI.mapFailLink}</a></p>`;
   }
 })();

@@ -83,3 +83,17 @@ Per the PRD, opening hours and prices are normally **not** stored on this site. 
 ## Open items from the PRD
 
 Still to decide: map provider (the current map is an illustration, not a street map), hosting and domain, analytics and privacy notice, and final branding.
+
+
+## Languages (English, Bahasa Indonesia, Mandarin)
+
+Every page has a language button (EN / ID / 中文) at the right of the menu bar.
+
+- English is the main version: `index.html` and `sites/`.
+- `node tools/build.js` also writes the Indonesian copy to `id/` and the Mandarin (Simplified Chinese) copy to `zh/`. Don't edit those folders by hand.
+- The translated words live in `js/lang/id.js` and `js/lang/zh.js`:
+  - `ui` holds the labels and buttons.
+  - `home` holds [English, translation] pairs for `index.html`. The build stops if an English line no longer matches the home page.
+  - `sites` holds each site's translated summary, description, steps, hours, captions and photo descriptions.
+- Photos, videos, contacts, links and map pins are shared across all three languages.
+- The Indonesian text comes from the Desa Wisata Bintan version. The Mandarin text was translated for this site. Have a native speaker check it before launch.
