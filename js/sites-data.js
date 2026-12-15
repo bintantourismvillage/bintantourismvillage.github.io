@@ -111,6 +111,7 @@
       slug: 'rumah-batik-bintan',
       name: 'Rumah Batik Bintan',
       navName: 'Rumah Batik',
+      logo: { src: '../assets/images/rumah-batik-bintan/logo.jpg', alt: 'Rumah Batik Bintan logo with a gold batik flower motif and the words Rumah Batik Bintan' },
       lat: 1.060801, lng: 104.3760831,
       directionsUrl: 'https://maps.app.goo.gl/fgQCp3aKtRxugno27',
       mapX: 423, mapY: 442,

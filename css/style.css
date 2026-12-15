@@ -134,8 +134,8 @@ header nav a.home{background:var(--lime);border-left:0;padding:8px 22px}
 /* A site's own logo beside its title (set with `logo` in js/sites-data.js) */
 .dtop .title-row{display:flex;align-items:center;gap:24px;margin:2px 0 8px}
 .dtop .title-row h1{margin:0;min-width:0}
-.dtop .site-logo{flex:none;width:calc(clamp(30px,4.4vw,46px)*1.35);height:auto;aspect-ratio:1}  /* the same height as the title */
-@media(max-width:600px){.dtop .title-row{gap:14px}.dtop .site-logo{width:80px}}  /* the title is two lines here */
+.dtop .site-logo{flex:none;width:clamp(100px,9vw,140px);max-height:92px;height:auto;aspect-ratio:auto;object-fit:contain}  /* preserve each logo's original proportions */
+@media(max-width:600px){.dtop .title-row{gap:14px}.dtop .site-logo{width:110px;max-height:78px}}  /* keep wide logos readable on small screens */
 .lead{font-size:17px;max-width:40em;margin:0}
 .dwave{color:var(--sky2);margin-top:-1px}
 #detail{padding:10px 0 40px}
