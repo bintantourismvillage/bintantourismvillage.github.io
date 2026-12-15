@@ -495,7 +495,7 @@
   "video": {
    "src": "../assets/videos/madun-castle-route.mp4",
    "poster": "../assets/videos/madun-castle-route.jpg",
-   "caption": "How to get to Pak Madun’s castle"
+   "caption": "How to get to Pak Madun’s castle from Trikora area"
   },
   "hue": "#fbe1d3",
   "icon": "castle",
