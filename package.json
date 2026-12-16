@@ -5,6 +5,7 @@
   "description": "Discover Bintan: a static tourism website for nature, culture and community sites in Bintan, Indonesia.",
   "scripts": {
     "build": "node tools/build.js",
-    "fill": "node tools/fill.js"
+    "fill": "node tools/fill.js",
+    "icons": "node tools/icons.js"
   }
 }

@@ -35,13 +35,25 @@ jobs:
         env:
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
 
+      # Only when another logo was chosen in Pages CMS. If this fails, the current icons stay.
+      - name: Make the website icons from the logo
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          if node tools/icons.js --changed; then
+            npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.34.4
+            npm run icons
+          else
+            echo "The logo has not changed."
+          fi
+
       - name: Build website
         run: npm run build
 
       - name: Commit generated pages after a push or manual run
         if: github.event_name != 'pull_request'
         run: |
-          git add --all content id js sites zh index.html sitemap.xml
+          git add --all assets/icons content favicon.ico id js sites zh index.html sitemap.xml
           if git diff --cached --quiet; then
             echo "Generated pages are already up to date."
             exit 0

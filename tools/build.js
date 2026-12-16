@@ -166,6 +166,27 @@ const applyHome = (html, L) => html
   })
   .replace(/<a[^>]*\sdata-edit-href="(\w+)"[^>]*>/g, (m, key) => (str(HOME[key]) ? attr(m, 'href', str(HOME[key])) : m));
 
+// The website icon for Google results, browser tabs and phones. tools/icons.js makes these files from the logo in content/home.json.
+const ICONS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">`;
+// Tells search engines the name and logo of the website (https://schema.org). These need full web addresses.
+const sitemapFile = path.join(ROOT, 'sitemap.xml');
+const sitemap = fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile, 'utf8') : '';
+const SITE_URL = (sitemap.match(/<loc>(https?:\/\/[^/<]+\/)/) || [])[1];
+const siteMeta = () => {
+  if (!SITE_URL) return ICONS;
+  const org = `${SITE_URL}#organization`;
+  const data = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Organization', '@id': org, name: 'Forum Komunikasi Desa Wisata Kabupaten Bintan', alternateName: ['Deswita Bintan', 'Bintan Tourism Village'], url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}assets/icons/icon-512.png`, width: 512, height: 512 },
+      ...(str(HOME.badgeLink) ? { sameAs: [str(HOME.badgeLink)] } : {}) },
+    { '@type': 'WebSite', '@id': `${SITE_URL}#website`, name: 'Discover Bintan', alternateName: 'Bintan Tourism Village', url: SITE_URL, inLanguage: LANGS.map(L => L.htmlLang), publisher: { '@id': org } }
+  ] };
+  return `${homeImg('heroPhoto') ? `<meta property="og:image" content="${esc(SITE_URL + homeImg('heroPhoto'))}">\n` : ''}${ICONS}
+<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+};
+
 const fontLink = L => (L.font ? `<link href="${L.font}" rel="stylesheet">\n` : '');
 
 const homeFor = L => {
@@ -175,7 +196,7 @@ const homeFor = L => {
   const navItems = `<li><a class="home" href="index.html" aria-current="page">${esc(UI.home)}</a></li>
 <li class="sites-menu"><details><summary>${esc(UI.sites)}</summary><ul>${siteLinks}</ul></details></li>`;
   let html = applyHome(L.data ? translateHome(SOURCE_HTML, L) : SOURCE_HTML, L);
-  html = fill(fill(html, 'SITE-NAV', navItems), 'SITE-CARDS', cards);
+  html = fill(fill(fill(html, 'SITE-META', siteMeta()), 'SITE-NAV', navItems), 'SITE-CARDS', cards);
   if (html.includes('<!-- SITE-CIRCLES:START')) html = fill(html, 'SITE-CIRCLES', S.map(s => `<li><a class="circle" href="sites/${esc(s.slug)}.html">${glyph(s)}<span>${esc(s.name)}</span></a></li>`).join('\n'));
   html = setSwitch(html, langSwitch(L, L.dir ? '../' : '', 'index.html'));
   if (L.data) {
@@ -234,7 +255,7 @@ const sitePage = (L, S, s, i) => {
 <meta property="og:title" content="${esc(s.name)}${esc(UI.titleSuffix)}">
 <meta property="og:description" content="${esc(s.summary)}">
 ${L.locale ? `<meta property="og:locale" content="${L.locale}">\n` : ''}<meta property="og:type" content="website">
-${s.photos && s.photos[0] ? `<meta property="og:image" content="${esc(s.photos[0].src)}">\n` : ''}<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+${s.photos && s.photos[0] ? `<meta property="og:image" content="${esc(s.photos[0].src)}">\n` : ''}${ICONS}
 ${LANGS.map(o => `<link rel="alternate" hreflang="${o.htmlLang}" href="${up}${o.dir}sites/${esc(s.slug)}.html">`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -343,16 +364,13 @@ BUILT.forEach(L => {
 });
 
 // Keep the list of pages for search engines in step: add new locations, drop deleted ones.
-const mapFile = path.join(ROOT, 'sitemap.xml');
-if (fs.existsSync(mapFile)) {
-  const before = fs.readFileSync(mapFile, 'utf8');
-  const base = (before.match(/<loc>(https?:\/\/[^/<]+\/)/) || [])[1];
-  let xml = before.replace(/\s*<url>(?:(?!<\/url>)[\s\S])*?\/sites\/([a-z0-9-]+)\.html<\/loc>[\s\S]*?<\/url>/g, (m, slug) => (slugs.has(slug) ? m : ''));
-  if (base) BUILT.forEach(L => SITES.forEach(s => {
-    const loc = `${base}${L.dir}sites/${s.slug}.html`;
+if (sitemap) {
+  let xml = sitemap.replace(/\s*<url>(?:(?!<\/url>)[\s\S])*?\/sites\/([a-z0-9-]+)\.html<\/loc>[\s\S]*?<\/url>/g, (m, slug) => (slugs.has(slug) ? m : ''));
+  if (SITE_URL) BUILT.forEach(L => SITES.forEach(s => {
+    const loc = `${SITE_URL}${L.dir}sites/${s.slug}.html`;
     if (!xml.includes(`<loc>${loc}</loc>`)) xml = xml.replace(/\s*<\/urlset>/, () => `\n  <url>\n       <loc>${loc}</loc>\n       <priority>0.8000</priority>\n  </url>\n</urlset>`);
   }));
-  if (xml !== before) fs.writeFileSync(mapFile, xml);
+  if (xml !== sitemap) fs.writeFileSync(sitemapFile, xml);
 }
 
 console.log(`\nBuilt ${SITES.length} site pages and the home page in ${BUILT.map(L => L.name).join(', ')}.`);

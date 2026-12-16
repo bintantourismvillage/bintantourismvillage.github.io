@@ -30,7 +30,8 @@ js/home.js              Home page map pins and pop-ups
 js/site.js              Photo gallery buttons on site pages
 js/nav.js               Opens and closes the Menu button on smaller screens
 tools/build.js          Checks the data and regenerates the pages
-assets/favicon.svg      Browser tab icon
+tools/icons.js          Makes the website icons from the logo chosen in Pages CMS
+favicon.ico, assets/icons/  The logo for Google, browser tabs and phones (generated, don't edit)
 assets/map/bintan-map.svg  The home page map as a vector drawing (stays sharp at any zoom; pins are added by the page)
 assets/map/bintan-map.png  Your original map picture, kept for reference
 assets/images/hero.jpg  Photo at the top of the home page (upscaled to 2560 px wide)

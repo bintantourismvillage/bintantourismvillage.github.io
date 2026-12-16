@@ -338,6 +338,11 @@ content:
         type: text
         localized: true
         description: '{number} turns into how many locations there are.'
+      - name: siteLogo
+        label: Logo on Google and in the browser tab
+        type: image
+        description: Use a square PNG or JPG of at least 512 x 512 pixels, with the logo in the middle and little empty space around it. The browser tab changes a few minutes after saving. Google can take days or weeks.
+        options: { media: images, extensions: [png, jpg, jpeg, webp] }
       - name: badgeName
         label: Name in the round badge
         type: text
