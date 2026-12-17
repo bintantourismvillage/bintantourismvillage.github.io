@@ -207,6 +207,10 @@
    {
     "src": "../assets/images/rumah-batik-bintan/stamped-cloth.jpg",
     "alt": "White cloth stamped in brown wax with rows of cassava-leaf motifs"
+   },
+   {
+    "src": "../assets/images/sanxaya.jpg",
+    "alt": "Batik-making at the hotel"
    }
   ],
   "website": "https://rumahbatikbintan.com",
@@ -561,7 +565,8 @@
     "Pengunjung menorehkan pola malam dengan canting di atas kain yang dibentangkan pada ram sulam",
     "Kompor kecil memanaskan wajan berisi malam batik, dengan canting dan ram kain di sampingnya",
     "Rak berisi cap batik dari logam yang dipakai untuk batik cap",
-    "Kain putih yang dicap dengan malam cokelat berisi deretan motif daun singkong"
+    "Kain putih yang dicap dengan malam cokelat berisi deretan motif daun singkong",
+    "Membatik di Hotel"
    ],
    "hours": {
     "text": "Buka setiap hari, pukul 06.00 – 23.00 WIB",
@@ -731,7 +736,8 @@
     "游客用蜡笔 canting 在绷架上的布料上描绘蜡图案",
     "小炉子上加热着一锅蜡染用蜡，旁边放着蜡笔和绷架",
     "摆满金属蜡染印章的架子，用于盖印蜡染（batik cap）",
-    "用棕色蜡印满一排排木薯叶图案的白布"
+    "用棕色蜡印满一排排木薯叶图案的白布",
+    "酒店内的蜡染体验"
    ],
    "hours": {
     "text": "每天营业，06:00 – 23:00（西印尼时间 WIB）",

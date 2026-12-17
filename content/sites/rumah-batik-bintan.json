@@ -160,7 +160,9 @@
     },
     {
       "alt": {
-        "id": "Membatik di Hotel"
+        "id": "Membatik di Hotel",
+        "en": "Batik-making at the hotel",
+        "zh": "酒店内的蜡染体验"
       },
       "whole": false,
       "image": "/assets/images/sanxaya.jpg"
