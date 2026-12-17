@@ -1,4 +1,10 @@
 {
+  "order": 3,
+  "art": {
+    "colour": "#fbe3ea",
+    "icon": "batik",
+    "tag": "Culture"
+  },
   "name": "Rumah Batik Bintan",
   "menuName": "Rumah Batik Bintan",
   "summary": {
@@ -151,6 +157,13 @@
       },
       "focus": null,
       "whole": false
+    },
+    {
+      "alt": {
+        "id": "Membatik di Hotel"
+      },
+      "whole": false,
+      "image": "/assets/images/sanxaya.jpg"
     }
   ],
   "logo": {
@@ -293,11 +306,5 @@
       ]
     }
   },
-  "approved": true,
-  "order": 3,
-  "art": {
-    "colour": "#fbe3ea",
-    "icon": "batik",
-    "tag": "Culture"
-  }
+  "approved": true
 }
